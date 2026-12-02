@@ -15,6 +15,7 @@ Minor Changes:
 
 * fix: Added an empty `paths` object to the Part 1 and Part 2 schema files, so they are valid OpenAPI 3.0.3 documents and strict parsers (e.g., Kiota, openapi-generator) accept them. (https://github.com/admin-shell-io/aas-specs-api/issues/285[#285])
 * Added a `discriminator` on `modelType` with an explicit mapping to `DataElement_choice`, `DataSpecificationContent_choice`, `RelationshipElement_choice`, and `SubmodelElement_choice` to support code generators. The `modelType` patterns of the subtypes are unchanged, so JSON Schema validation is not affected. (https://github.com/admin-shell-io/aas-specs-api/issues/285[#285])
+* fix: Request and response bodies and `GetSubmodelElementsResult/result` items now reference `SubmodelElement_choice` instead of the abstract `SubmodelElement`, so the concrete submodel element type (e.g., `Property` with its `value`) is part of the schema. (https://github.com/admin-shell-io/aas-specs-api/issues/216[#216])
 
 == Changes w.r.t. V3.2 to V3.2.1
 
