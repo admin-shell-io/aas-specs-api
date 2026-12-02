@@ -13,6 +13,8 @@ info:
     name: CC BY 4.0
     url: https://creativecommons.org/licenses/by/4.0/
   version: V3.2.0
+# Schema-only document: an empty paths object keeps it a valid OpenAPI 3.0 document
+paths: {}
 components: 
   parameters:
     AssetAdministrationShellIdentifier:
@@ -690,7 +692,7 @@ components:
             result:
               type: array
               items: 
-                $ref: "../Part1-MetaModel-Schemas/openapi.yaml#/components/schemas/SubmodelElement"
+                $ref: "../Part1-MetaModel-Schemas/openapi.yaml#/components/schemas/SubmodelElement_choice"
     GetSubmodelElementsValueResult:
       allOf:
         - $ref: '#/components/schemas/PagedResult'
