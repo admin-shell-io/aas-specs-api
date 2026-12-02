@@ -13,6 +13,8 @@ info:
     name: CC BY 4.0
     url: https://creativecommons.org/licenses/by/4.0/
   version: V3.2.0
+# Schema-only document: an empty paths object keeps it a valid OpenAPI 3.0 document
+paths: {}
 components:
   schemas:
     AasSubmodelElements:
@@ -215,6 +217,15 @@ components:
         - $ref: "#/components/schemas/Property"
         - $ref: "#/components/schemas/Range"
         - $ref: "#/components/schemas/ReferenceElement"
+      discriminator:
+        propertyName: modelType
+        mapping:
+          Blob: "#/components/schemas/Blob"
+          File: "#/components/schemas/File"
+          MultiLanguageProperty: "#/components/schemas/MultiLanguageProperty"
+          Property: "#/components/schemas/Property"
+          Range: "#/components/schemas/Range"
+          ReferenceElement: "#/components/schemas/ReferenceElement"
     DataSpecificationContent:
       type: object
       required:
@@ -226,6 +237,11 @@ components:
       oneOf:
         - $ref: "#/components/schemas/DataSpecificationIec61360"
         - $ref: "#/components/schemas/DataSpecificationUom"
+      discriminator:
+        propertyName: modelType
+        mapping:
+          DataSpecificationIec61360: "#/components/schemas/DataSpecificationIec61360"
+          DataSpecificationUom: "#/components/schemas/DataSpecificationUom"
     DataSpecificationIec61360:
       allOf:
         - $ref: "#/components/schemas/DataSpecificationContent"
@@ -869,6 +885,11 @@ components:
       oneOf:
         - $ref: "#/components/schemas/RelationshipElement"
         - $ref: "#/components/schemas/AnnotatedRelationshipElement"
+      discriminator:
+        propertyName: modelType
+        mapping:
+          RelationshipElement: "#/components/schemas/RelationshipElement"
+          AnnotatedRelationshipElement: "#/components/schemas/AnnotatedRelationshipElement"
     Resource:
       type: object
       required:
@@ -981,6 +1002,23 @@ components:
         - $ref: "#/components/schemas/ReferenceElement"
         - $ref: "#/components/schemas/SubmodelElementCollection"
         - $ref: "#/components/schemas/SubmodelElementList"
+      discriminator:
+        propertyName: modelType
+        mapping:
+          RelationshipElement: "#/components/schemas/RelationshipElement"
+          AnnotatedRelationshipElement: "#/components/schemas/AnnotatedRelationshipElement"
+          BasicEventElement: "#/components/schemas/BasicEventElement"
+          Blob: "#/components/schemas/Blob"
+          Capability: "#/components/schemas/Capability"
+          Entity: "#/components/schemas/Entity"
+          File: "#/components/schemas/File"
+          MultiLanguageProperty: "#/components/schemas/MultiLanguageProperty"
+          Operation: "#/components/schemas/Operation"
+          Property: "#/components/schemas/Property"
+          Range: "#/components/schemas/Range"
+          ReferenceElement: "#/components/schemas/ReferenceElement"
+          SubmodelElementCollection: "#/components/schemas/SubmodelElementCollection"
+          SubmodelElementList: "#/components/schemas/SubmodelElementList"
     ValueList:
       type: object
       required:
