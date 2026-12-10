@@ -934,11 +934,12 @@ paths:
             schema:
               type: object
               properties:
-                fileName:
-                  type: string
                 file:
                   type: string
                   format: binary
+                  description: Binary content. A source filename, if supplied, is conveyed in the `filename` parameter of this part's `Content-Disposition` header.
+              required:
+                - file
             encoding:
               file:
                 contentType: application/octet-stream
@@ -2734,7 +2735,6 @@ components:
               - https://admin-shell.io/aas/API/3/0/AasxFileServerServiceSpecification/SSP-001
               - https://admin-shell.io/aas/API/3/1/AasxFileServerServiceSpecification/SSP-001
               - https://admin-shell.io/aas/API/3/2/AasxFileServerServiceSpecification/SSP-001
-              - https://admin-shell.io/aas/API/3/1/AasxFileServerServiceSpecification/SSP-002
               - https://admin-shell.io/aas/API/3/2/AasxFileServerServiceSpecification/SSP-002
               - https://admin-shell.io/aas/API/3/0/AssetAdministrationShellRegistryServiceSpecification/SSP-001
               - https://admin-shell.io/aas/API/3/1/AssetAdministrationShellRegistryServiceSpecification/SSP-001
@@ -2761,6 +2761,7 @@ components:
               - https://admin-shell.io/aas/API/3/0/DiscoveryServiceSpecification/SSP-001
               - https://admin-shell.io/aas/API/3/1/DiscoveryServiceSpecification/SSP-001
               - https://admin-shell.io/aas/API/3/2/DiscoveryServiceSpecification/SSP-001
+              - https://admin-shell.io/aas/API/3/1/DiscoveryServiceSpecification/SSP-002
               - https://admin-shell.io/aas/API/3/2/DiscoveryServiceSpecification/SSP-002
               - https://admin-shell.io/aas/API/3/0/AssetAdministrationShellRepositoryServiceSpecification/SSP-001
               - https://admin-shell.io/aas/API/3/1/AssetAdministrationShellRepositoryServiceSpecification/SSP-001
@@ -2770,6 +2771,9 @@ components:
               - https://admin-shell.io/aas/API/3/2/AssetAdministrationShellRepositoryServiceSpecification/SSP-002
               - https://admin-shell.io/aas/API/3/1/AssetAdministrationShellRepositoryServiceSpecification/SSP-003
               - https://admin-shell.io/aas/API/3/2/AssetAdministrationShellRepositoryServiceSpecification/SSP-003
+              - https://admin-shell.io/aas/API/3/2/AssetAdministrationShellRepositoryServiceSpecification/SSP-004
+              - https://admin-shell.io/aas/API/3/2/AssetAdministrationShellRepositoryServiceSpecification/SSP-005
+              - https://admin-shell.io/aas/API/3/2/AssetAdministrationShellRepositoryServiceSpecification/SSP-006
               - https://admin-shell.io/aas/API/3/0/SubmodelRepositoryServiceSpecification/SSP-001
               - https://admin-shell.io/aas/API/3/1/SubmodelRepositoryServiceSpecification/SSP-001
               - https://admin-shell.io/aas/API/3/2/SubmodelRepositoryServiceSpecification/SSP-001
@@ -2784,11 +2788,14 @@ components:
               - https://admin-shell.io/aas/API/3/2/SubmodelRepositoryServiceSpecification/SSP-004
               - https://admin-shell.io/aas/API/3/1/SubmodelRepositoryServiceSpecification/SSP-005
               - https://admin-shell.io/aas/API/3/2/SubmodelRepositoryServiceSpecification/SSP-005
+              - https://admin-shell.io/aas/API/3/2/SubmodelRepositoryServiceSpecification/SSP-006
+              - https://admin-shell.io/aas/API/3/2/SubmodelRepositoryServiceSpecification/SSP-007
               - https://admin-shell.io/aas/API/3/0/ConceptDescriptionRepositoryServiceSpecification/SSP-001
               - https://admin-shell.io/aas/API/3/1/ConceptDescriptionRepositoryServiceSpecification/SSP-001
               - https://admin-shell.io/aas/API/3/2/ConceptDescriptionRepositoryServiceSpecification/SSP-001
               - https://admin-shell.io/aas/API/3/1/ConceptDescriptionRepositoryServiceSpecification/SSP-002
               - https://admin-shell.io/aas/API/3/2/ConceptDescriptionRepositoryServiceSpecification/SSP-002
+              - https://admin-shell.io/aas/API/3/2/ConceptDescriptionRepositoryServiceSpecification/SSP-003
       type: object
   responses:
     default:

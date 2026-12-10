@@ -29,6 +29,9 @@ paths:
         - $ref: '#/components/parameters/Cursor'
         - $ref: '#/components/parameters/AssetKind'
         - $ref: '#/components/parameters/AssetType'
+        - $ref: '#/components/parameters/AssetIds'
+        - $ref: '#/components/parameters/CreatedFrom'
+        - $ref: '#/components/parameters/UpdatedFrom'
       responses:
         '200':
           description: Requested Asset Administration Shell Descriptors
@@ -76,37 +79,6 @@ paths:
           $ref: '#/components/responses/forbidden'
         '409':
           $ref: '#/components/responses/conflict'
-        '500':
-          $ref: '#/components/responses/internal-server-error'
-        default:
-          $ref: '#/components/responses/default'
-  /shell-descriptors/$recent-changes:
-    get:
-      tags:
-        - Asset Administration Shell Registry API
-      summary: Returns all Asset Administration Shell Descriptors that have been recently changed
-      operationId: GetAllAssetAdministrationShellDescriptorsRecentChanges
-      x-semanticIds:
-        - https://admin-shell.io/aas/API/GetAllAssetAdministrationShellDescriptorsRecentChanges/3/2
-      parameters:
-        - $ref: '#/components/parameters/AssetKind'
-        - $ref: '#/components/parameters/AssetType'
-        - $ref: '#/components/parameters/AssetIds'
-        - $ref: '#/components/parameters/CreatedFrom'
-        - $ref: '#/components/parameters/UpdatedFrom'
-        - $ref: '#/components/parameters/Limit'
-        - $ref: '#/components/parameters/Cursor'
-      responses:
-        '200':
-          description: Requested Asset Administration Shell Descriptors that have been recently changed
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/GetAssetAdministrationShellDescriptorsResult'
-        '400':
-          $ref: '#/components/responses/bad-request'
-        '403':
-          $ref: '#/components/responses/forbidden'
         '500':
           $ref: '#/components/responses/internal-server-error'
         default:
@@ -671,7 +643,7 @@ components:
               items:
                 $ref: '#/components/schemas/Reference'
     Descriptor:
-      example: '{ "endpoints": [ { "protocolInformation": { "href": "https://localhost:1234/api/v3.0/aas", "endpointProtocolVersion": ["1.1"] }, "interface": "AAS-3.0" }, { "protocolInformation": { "href": "opc.tcp://localhost:4840" }, "interface": "AAS-3.0" }, { "protocolInformation": { "href": "https://localhost:5678", "endpointProtocolVersion": ["1.1"], "subprotocol": "OPC UA Basic SOAP", "subprotocolBody": "ns=2;s=MyAAS", "subprotocolBodyEncoding": "application/soap+xml" }, "interface": "AAS-3.0" } ] }'
+      example: '{ "endpoints": [ { "protocolInformation": { "href": "https://localhost:1234/api/v3.0/aas", "endpointProtocol": "HTTP", "endpointProtocolVersion": ["1.1"] }, "interface": "AAS-3.0" }, { "protocolInformation": { "href": "opc.tcp://localhost:4840" }, "interface": "AAS-3.0" }, { "protocolInformation": { "href": "https://localhost:5678", "endpointProtocol": "HTTP", "endpointProtocolVersion": ["1.1"], "subprotocol": "OPC UA Basic SOAP", "subprotocolBody": "ns=2;s=MyAAS", "subprotocolBodyEncoding": "application/soap+xml" }, "interface": "AAS-3.0" } ] }'
       properties:
         description:
           type: array
@@ -1067,7 +1039,7 @@ components:
         - id
         - endpoints
       type: object
-      example: '{ "id": "https://admin-shell.io/zvei/nameplate/1/0/Nameplate", "endpoints": [ { "href": { "href": "https://localhost:1234/api/v3.0/submodel", "endpointProtocol": "HTTP", "endpointProtocolVersion": ["1.1"] }, "interface": "AAS-3.0" }, { "protocolInformation": { "href": "opc.tcp://localhost:4840" }, "interface": "AAS-3.0" }, { "protocolInformation": { "href": "https://localhost:5678", "endpointProtocol": "HTTP", "endpointProtocolVersion": ["1.1"], "subprotocol": "OPC UA Basic SOAP", "subprotocolBody": "ns=2;s=MyAAS", "subprotocolBodyEncoding": "application/soap+xml" }, "interface": "AAS-3.0" } ] }'
+      example: '{ "id": "https://admin-shell.io/zvei/nameplate/1/0/Nameplate", "endpoints": [ { "protocolInformation": { "href": "https://localhost:1234/api/v3.0/submodel", "endpointProtocol": "HTTP", "endpointProtocolVersion": ["1.1"] }, "interface": "AAS-3.0" }, { "protocolInformation": { "href": "opc.tcp://localhost:4840" }, "interface": "AAS-3.0" }, { "protocolInformation": { "href": "https://localhost:5678", "endpointProtocol": "HTTP", "endpointProtocolVersion": ["1.1"], "subprotocol": "OPC UA Basic SOAP", "subprotocolBody": "ns=2;s=MyAAS", "subprotocolBodyEncoding": "application/soap+xml" }, "interface": "AAS-3.0" } ] }'
     AssetAdministrationShellDescriptor:
       allOf:
         - $ref: '#/components/schemas/Descriptor'
@@ -1166,7 +1138,6 @@ components:
               - https://admin-shell.io/aas/API/3/0/AasxFileServerServiceSpecification/SSP-001
               - https://admin-shell.io/aas/API/3/1/AasxFileServerServiceSpecification/SSP-001
               - https://admin-shell.io/aas/API/3/2/AasxFileServerServiceSpecification/SSP-001
-              - https://admin-shell.io/aas/API/3/1/AasxFileServerServiceSpecification/SSP-002
               - https://admin-shell.io/aas/API/3/2/AasxFileServerServiceSpecification/SSP-002
               - https://admin-shell.io/aas/API/3/0/AssetAdministrationShellRegistryServiceSpecification/SSP-001
               - https://admin-shell.io/aas/API/3/1/AssetAdministrationShellRegistryServiceSpecification/SSP-001
@@ -1193,6 +1164,7 @@ components:
               - https://admin-shell.io/aas/API/3/0/DiscoveryServiceSpecification/SSP-001
               - https://admin-shell.io/aas/API/3/1/DiscoveryServiceSpecification/SSP-001
               - https://admin-shell.io/aas/API/3/2/DiscoveryServiceSpecification/SSP-001
+              - https://admin-shell.io/aas/API/3/1/DiscoveryServiceSpecification/SSP-002
               - https://admin-shell.io/aas/API/3/2/DiscoveryServiceSpecification/SSP-002
               - https://admin-shell.io/aas/API/3/0/AssetAdministrationShellRepositoryServiceSpecification/SSP-001
               - https://admin-shell.io/aas/API/3/1/AssetAdministrationShellRepositoryServiceSpecification/SSP-001
@@ -1202,6 +1174,9 @@ components:
               - https://admin-shell.io/aas/API/3/2/AssetAdministrationShellRepositoryServiceSpecification/SSP-002
               - https://admin-shell.io/aas/API/3/1/AssetAdministrationShellRepositoryServiceSpecification/SSP-003
               - https://admin-shell.io/aas/API/3/2/AssetAdministrationShellRepositoryServiceSpecification/SSP-003
+              - https://admin-shell.io/aas/API/3/2/AssetAdministrationShellRepositoryServiceSpecification/SSP-004
+              - https://admin-shell.io/aas/API/3/2/AssetAdministrationShellRepositoryServiceSpecification/SSP-005
+              - https://admin-shell.io/aas/API/3/2/AssetAdministrationShellRepositoryServiceSpecification/SSP-006
               - https://admin-shell.io/aas/API/3/0/SubmodelRepositoryServiceSpecification/SSP-001
               - https://admin-shell.io/aas/API/3/1/SubmodelRepositoryServiceSpecification/SSP-001
               - https://admin-shell.io/aas/API/3/2/SubmodelRepositoryServiceSpecification/SSP-001
@@ -1216,11 +1191,14 @@ components:
               - https://admin-shell.io/aas/API/3/2/SubmodelRepositoryServiceSpecification/SSP-004
               - https://admin-shell.io/aas/API/3/1/SubmodelRepositoryServiceSpecification/SSP-005
               - https://admin-shell.io/aas/API/3/2/SubmodelRepositoryServiceSpecification/SSP-005
+              - https://admin-shell.io/aas/API/3/2/SubmodelRepositoryServiceSpecification/SSP-006
+              - https://admin-shell.io/aas/API/3/2/SubmodelRepositoryServiceSpecification/SSP-007
               - https://admin-shell.io/aas/API/3/0/ConceptDescriptionRepositoryServiceSpecification/SSP-001
               - https://admin-shell.io/aas/API/3/1/ConceptDescriptionRepositoryServiceSpecification/SSP-001
               - https://admin-shell.io/aas/API/3/2/ConceptDescriptionRepositoryServiceSpecification/SSP-001
               - https://admin-shell.io/aas/API/3/1/ConceptDescriptionRepositoryServiceSpecification/SSP-002
               - https://admin-shell.io/aas/API/3/2/ConceptDescriptionRepositoryServiceSpecification/SSP-002
+              - https://admin-shell.io/aas/API/3/2/ConceptDescriptionRepositoryServiceSpecification/SSP-003
       type: object
   responses:
     default:

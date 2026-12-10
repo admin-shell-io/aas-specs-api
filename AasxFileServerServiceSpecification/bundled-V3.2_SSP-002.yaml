@@ -39,15 +39,25 @@ paths:
                 file:
                   type: string
                   format: binary
-                fileName:
-                  type: string
+                  description: AASX package. A source filename, if supplied, is conveyed in the `filename` parameter of this part's `Content-Disposition` header.
+              required:
+                - file
             encoding:
               file:
                 contentType: application/asset-administration-shell-package
         required: true
       responses:
         '202':
-          $ref: '#/components/responses/accepted'
+          description: The server has accepted the request.
+          headers:
+            Location:
+              description: The URL where the client can request the current status of the operation.
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationHandle'
         '400':
           $ref: '#/components/responses/bad-request'
         '401':
@@ -91,7 +101,7 @@ paths:
           $ref: '#/components/responses/internal-server-error'
         default:
           $ref: '#/components/responses/default'
-  /packages-async/results/{handleId}:
+  /packages-async/result/{handleId}:
     parameters:
       - $ref: '#/components/parameters/HandleId'
     get:
@@ -133,7 +143,9 @@ paths:
           description: Requested Description
           content:
             application/json:
-              example: https://admin-shell.io/aas/API/3/2/AasxFileServerServiceSpecification/SSP-002
+              example:
+                profiles:
+                  - https://admin-shell.io/aas/API/3/2/AasxFileServerServiceSpecification/SSP-002
               schema:
                 $ref: '#/components/schemas/ServiceDescription'
         '400':
@@ -178,6 +190,12 @@ components:
           items:
             $ref: '#/components/schemas/Message'
           type: array
+      type: object
+    OperationHandle:
+      properties:
+        handleId:
+          type: string
+          maxLength: 128
       type: object
     ExecutionState:
       enum:
@@ -231,7 +249,6 @@ components:
               - https://admin-shell.io/aas/API/3/0/AasxFileServerServiceSpecification/SSP-001
               - https://admin-shell.io/aas/API/3/1/AasxFileServerServiceSpecification/SSP-001
               - https://admin-shell.io/aas/API/3/2/AasxFileServerServiceSpecification/SSP-001
-              - https://admin-shell.io/aas/API/3/1/AasxFileServerServiceSpecification/SSP-002
               - https://admin-shell.io/aas/API/3/2/AasxFileServerServiceSpecification/SSP-002
               - https://admin-shell.io/aas/API/3/0/AssetAdministrationShellRegistryServiceSpecification/SSP-001
               - https://admin-shell.io/aas/API/3/1/AssetAdministrationShellRegistryServiceSpecification/SSP-001
@@ -258,6 +275,7 @@ components:
               - https://admin-shell.io/aas/API/3/0/DiscoveryServiceSpecification/SSP-001
               - https://admin-shell.io/aas/API/3/1/DiscoveryServiceSpecification/SSP-001
               - https://admin-shell.io/aas/API/3/2/DiscoveryServiceSpecification/SSP-001
+              - https://admin-shell.io/aas/API/3/1/DiscoveryServiceSpecification/SSP-002
               - https://admin-shell.io/aas/API/3/2/DiscoveryServiceSpecification/SSP-002
               - https://admin-shell.io/aas/API/3/0/AssetAdministrationShellRepositoryServiceSpecification/SSP-001
               - https://admin-shell.io/aas/API/3/1/AssetAdministrationShellRepositoryServiceSpecification/SSP-001
@@ -267,6 +285,9 @@ components:
               - https://admin-shell.io/aas/API/3/2/AssetAdministrationShellRepositoryServiceSpecification/SSP-002
               - https://admin-shell.io/aas/API/3/1/AssetAdministrationShellRepositoryServiceSpecification/SSP-003
               - https://admin-shell.io/aas/API/3/2/AssetAdministrationShellRepositoryServiceSpecification/SSP-003
+              - https://admin-shell.io/aas/API/3/2/AssetAdministrationShellRepositoryServiceSpecification/SSP-004
+              - https://admin-shell.io/aas/API/3/2/AssetAdministrationShellRepositoryServiceSpecification/SSP-005
+              - https://admin-shell.io/aas/API/3/2/AssetAdministrationShellRepositoryServiceSpecification/SSP-006
               - https://admin-shell.io/aas/API/3/0/SubmodelRepositoryServiceSpecification/SSP-001
               - https://admin-shell.io/aas/API/3/1/SubmodelRepositoryServiceSpecification/SSP-001
               - https://admin-shell.io/aas/API/3/2/SubmodelRepositoryServiceSpecification/SSP-001
@@ -281,11 +302,14 @@ components:
               - https://admin-shell.io/aas/API/3/2/SubmodelRepositoryServiceSpecification/SSP-004
               - https://admin-shell.io/aas/API/3/1/SubmodelRepositoryServiceSpecification/SSP-005
               - https://admin-shell.io/aas/API/3/2/SubmodelRepositoryServiceSpecification/SSP-005
+              - https://admin-shell.io/aas/API/3/2/SubmodelRepositoryServiceSpecification/SSP-006
+              - https://admin-shell.io/aas/API/3/2/SubmodelRepositoryServiceSpecification/SSP-007
               - https://admin-shell.io/aas/API/3/0/ConceptDescriptionRepositoryServiceSpecification/SSP-001
               - https://admin-shell.io/aas/API/3/1/ConceptDescriptionRepositoryServiceSpecification/SSP-001
               - https://admin-shell.io/aas/API/3/2/ConceptDescriptionRepositoryServiceSpecification/SSP-001
               - https://admin-shell.io/aas/API/3/1/ConceptDescriptionRepositoryServiceSpecification/SSP-002
               - https://admin-shell.io/aas/API/3/2/ConceptDescriptionRepositoryServiceSpecification/SSP-002
+              - https://admin-shell.io/aas/API/3/2/ConceptDescriptionRepositoryServiceSpecification/SSP-003
       type: object
   responses:
     default:
@@ -294,13 +318,6 @@ components:
         application/json:
           schema:
             $ref: '#/components/schemas/Result'
-    accepted:
-      description: The server has accepted the request.
-      headers:
-        Location:
-          description: The URL where the client can find more information about the request.
-          schema:
-            type: string
     bad-request:
       description: Bad Request, e.g. the request parameters of the format of the request body is wrong.
       content:

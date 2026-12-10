@@ -41,15 +41,27 @@ paths:
                 file:
                   type: string
                   format: binary
-                fileName:
-                  type: string
+                  description: >-
+                    AASX package. A source filename, if supplied, is conveyed in the
+                    `filename` parameter of this part's `Content-Disposition` header.
+              required:
+                - file
             encoding:
               file:
                 contentType: application/asset-administration-shell-package
         required: true
       responses:
         '202':
-          $ref: '../Part2-API-Schemas/openapi.yaml#/components/responses/accepted'
+          description: The server has accepted the request.
+          headers:
+            Location:
+              description: The URL where the client can request the current status of the operation.
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '../Part2-API-Schemas/openapi.yaml#/components/schemas/OperationHandle'
         '400':
           $ref: '../Part2-API-Schemas/openapi.yaml#/components/responses/bad-request'
         '401':
@@ -94,7 +106,7 @@ paths:
           $ref: '../Part2-API-Schemas/openapi.yaml#/components/responses/internal-server-error'
         default:
           $ref: '../Part2-API-Schemas/openapi.yaml#/components/responses/default'
-  /packages-async/results/{handleId}:
+  /packages-async/result/{handleId}:
     parameters:
       - $ref: '../Part2-API-Schemas/openapi.yaml#/components/parameters/HandleId'
     get:
@@ -138,7 +150,9 @@ paths:
           description: Requested Description
           content:
             application/json:
-              example: "https://admin-shell.io/aas/API/3/2/AasxFileServerServiceSpecification/SSP-002"
+              example:
+                profiles:
+                  - https://admin-shell.io/aas/API/3/2/AasxFileServerServiceSpecification/SSP-002
               schema:
                 $ref: '../Part2-API-Schemas/openapi.yaml#/components/schemas/ServiceDescription'
         '400':

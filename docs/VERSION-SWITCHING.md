@@ -8,7 +8,7 @@ The documentation site now supports viewing multiple versions of the AAS API spe
 
 ### Dynamic Loading (Option D Implementation)
 
-1. **Current version (v3.2.0)**: Loaded from local files in the `docs/` directory
+1. **Current version (v3.2.1)**: Loaded from local files in the `docs/` directory
 2. **Previous versions (v3.0.x, v3.1.x)**: Loaded directly from GitHub raw URLs pointing to git tags
 
 ### Version Selector

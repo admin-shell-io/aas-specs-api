@@ -29,6 +29,8 @@ paths:
       parameters:
         - $ref: '#/components/parameters/SemanticId'
         - $ref: '#/components/parameters/IdShort'
+        - $ref: '#/components/parameters/CreatedFrom'
+        - $ref: '#/components/parameters/UpdatedFrom'
         - $ref: '#/components/parameters/Limit'
         - $ref: '#/components/parameters/Cursor'
         - $ref: '#/components/parameters/Level'
@@ -93,11 +95,12 @@ paths:
       tags:
         - Submodel Repository API
       summary: Returns information about all Submodels that have been changed recently
-      operationId: GetAllSubmodelRecentChanges
+      operationId: GetAllSubmodelsRecentChanges
       x-semanticIds:
-        - https://admin-shell.io/aas/API/GetAllSubmodelRecentChanges/3/2
+        - https://admin-shell.io/aas/API/GetAllSubmodelsRecentChanges/3/2
       parameters:
         - $ref: '#/components/parameters/SemanticId'
+        - $ref: '#/components/parameters/IdShort'
         - $ref: '#/components/parameters/CreatedFrom'
         - $ref: '#/components/parameters/UpdatedFrom'
         - $ref: '#/components/parameters/Limit'
@@ -108,7 +111,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/GetAllSubmodelRecentChangesResult'
+                $ref: '#/components/schemas/GetAllSubmodelsRecentChangesResult'
         '400':
           $ref: '#/components/responses/bad-request'
         '401':
@@ -132,6 +135,8 @@ paths:
       parameters:
         - $ref: '#/components/parameters/SemanticId'
         - $ref: '#/components/parameters/IdShort'
+        - $ref: '#/components/parameters/CreatedFrom'
+        - $ref: '#/components/parameters/UpdatedFrom'
         - $ref: '#/components/parameters/Limit'
         - $ref: '#/components/parameters/Cursor'
       responses:
@@ -164,6 +169,8 @@ paths:
       parameters:
         - $ref: '#/components/parameters/SemanticId'
         - $ref: '#/components/parameters/IdShort'
+        - $ref: '#/components/parameters/CreatedFrom'
+        - $ref: '#/components/parameters/UpdatedFrom'
         - $ref: '#/components/parameters/Limit'
         - $ref: '#/components/parameters/Cursor'
         - $ref: '#/components/parameters/Level'
@@ -200,6 +207,8 @@ paths:
       parameters:
         - $ref: '#/components/parameters/SemanticId'
         - $ref: '#/components/parameters/IdShort'
+        - $ref: '#/components/parameters/CreatedFrom'
+        - $ref: '#/components/parameters/UpdatedFrom'
         - $ref: '#/components/parameters/Limit'
         - $ref: '#/components/parameters/Cursor'
         - name: level
@@ -242,6 +251,8 @@ paths:
       parameters:
         - $ref: '#/components/parameters/SemanticId'
         - $ref: '#/components/parameters/IdShort'
+        - $ref: '#/components/parameters/CreatedFrom'
+        - $ref: '#/components/parameters/UpdatedFrom'
         - $ref: '#/components/parameters/Limit'
         - $ref: '#/components/parameters/Cursor'
         - $ref: '#/components/parameters/Level'
@@ -474,7 +485,6 @@ paths:
       parameters:
         - $ref: '#/components/parameters/Level'
         - $ref: '#/components/parameters/Extent'
-        - $ref: '#/components/parameters/Date'
       responses:
         '200':
           description: Requested Submodel
@@ -1250,11 +1260,12 @@ paths:
             schema:
               type: object
               properties:
-                fileName:
-                  type: string
                 file:
                   type: string
                   format: binary
+                  description: Binary content. A source filename, if supplied, is conveyed in the `filename` parameter of this part's `Content-Disposition` header.
+              required:
+                - file
             encoding:
               file:
                 contentType: application/octet-stream
@@ -1347,7 +1358,6 @@ paths:
           $ref: '#/components/responses/default'
   /submodels/{submodelIdentifier}/submodel-elements/{idShortPath}/invoke/$value:
     parameters:
-      - $ref: '#/components/parameters/AssetAdministrationShellIdentifier'
       - $ref: '#/components/parameters/SubmodelIdentifier'
       - $ref: '#/components/parameters/IdShortPath'
     post:
@@ -1424,7 +1434,6 @@ paths:
           $ref: '#/components/responses/default'
   /submodels/{submodelIdentifier}/submodel-elements/{idShortPath}/invoke-async/$value:
     parameters:
-      - $ref: '#/components/parameters/AssetAdministrationShellIdentifier'
       - $ref: '#/components/parameters/SubmodelIdentifier'
       - $ref: '#/components/parameters/IdShortPath'
     post:
@@ -1649,6 +1658,24 @@ components:
       explode: true
       schema:
         type: string
+    CreatedFrom:
+      name: createdFrom
+      in: query
+      description: Returns Identifiables created at or after the given date and time in [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format.
+      style: form
+      required: false
+      schema:
+        type: string
+        format: date-time
+    UpdatedFrom:
+      name: updatedFrom
+      in: query
+      description: Returns Identifiables updated at or after the given date and time in [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format.
+      style: form
+      required: false
+      schema:
+        type: string
+        format: date-time
     Limit:
       name: limit
       in: query
@@ -1686,24 +1713,6 @@ components:
         enum:
           - withBlobValue
           - withoutBlobValue
-    CreatedFrom:
-      name: createdFrom
-      in: query
-      description: Returns Identifiables created at or after the given date and time in [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format.
-      style: form
-      required: false
-      schema:
-        type: string
-        format: date-time
-    UpdatedFrom:
-      name: updatedFrom
-      in: query
-      description: Returns Identifiables updated at or after the given date and time in [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format.
-      style: form
-      required: false
-      schema:
-        type: string
-        format: date-time
     SubmodelIdentifier:
       name: submodelIdentifier
       in: path
@@ -1713,27 +1722,10 @@ components:
       explode: false
       schema:
         type: string
-    Date:
-      name: date
-      in: query
-      description: Date and time of the requested version of the Identifiable in [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format.
-      required: true
-      schema:
-        type: string
-        format: date-time
     IdShortPath:
       name: idShortPath
       in: path
       description: IdShort path to the submodel element (dot-separated)
-      required: true
-      style: simple
-      explode: false
-      schema:
-        type: string
-    AssetAdministrationShellIdentifier:
-      name: aasIdentifier
-      in: path
-      description: The Asset Administration Shell’s unique id (UTF8-BASE64-URL-encoded)
       required: true
       style: simple
       explode: false
@@ -2656,14 +2648,15 @@ components:
                 $ref: '#/components/schemas/Submodel'
     RecentChange:
       properties:
-        type:
-          $ref: ../Part1-MetaModel-Schemas/openapi.yaml#/components/schemas/RecentChangeType
         createdAt:
           type: string
           format: date-time
         updatedAt:
           type: string
           format: date-time
+      required:
+        - createdAt
+        - updatedAt
     SubmodelRecentChange:
       allOf:
         - $ref: '#/components/schemas/RecentChange'
@@ -2673,7 +2666,7 @@ components:
               type: string
               minLength: 1
               maxLength: 2048
-              pattern: ^([\\x09\\x0a\\x0d\\x20-\\ud7ff\\ue000-\\ufffd]|\\ud800[\\udc00-\\udfff]|[\\ud801-\\udbfe][\\udc00-\\udfff]|\\udbff[\\udc00-\\udfff])*$
+              pattern: ^([\x09\x0a\x0d\x20-\ud7ff\ue000-\ufffd]|\ud800[\udc00-\udfff]|[\ud801-\udbfe][\udc00-\udfff]|\udbff[\udc00-\udfff])*$
             semanticId:
               $ref: '#/components/schemas/Reference'
             supplementalSemanticIds:
@@ -2681,7 +2674,9 @@ components:
               items:
                 $ref: '#/components/schemas/Reference'
               minItems: 1
-    GetAllSubmodelRecentChangesResult:
+          required:
+            - id
+    GetAllSubmodelsRecentChangesResult:
       allOf:
         - $ref: '#/components/schemas/PagedResult'
         - type: object
@@ -2715,7 +2710,9 @@ components:
         - type: object
           properties:
             result:
-              $ref: '#/components/schemas/ValueOnly'
+              type: array
+              items:
+                $ref: '#/components/schemas/ValueOnly'
     GetReferencesResult:
       allOf:
         - $ref: '#/components/schemas/PagedResult'
@@ -3167,7 +3164,6 @@ components:
               - https://admin-shell.io/aas/API/3/0/AasxFileServerServiceSpecification/SSP-001
               - https://admin-shell.io/aas/API/3/1/AasxFileServerServiceSpecification/SSP-001
               - https://admin-shell.io/aas/API/3/2/AasxFileServerServiceSpecification/SSP-001
-              - https://admin-shell.io/aas/API/3/1/AasxFileServerServiceSpecification/SSP-002
               - https://admin-shell.io/aas/API/3/2/AasxFileServerServiceSpecification/SSP-002
               - https://admin-shell.io/aas/API/3/0/AssetAdministrationShellRegistryServiceSpecification/SSP-001
               - https://admin-shell.io/aas/API/3/1/AssetAdministrationShellRegistryServiceSpecification/SSP-001
@@ -3194,6 +3190,7 @@ components:
               - https://admin-shell.io/aas/API/3/0/DiscoveryServiceSpecification/SSP-001
               - https://admin-shell.io/aas/API/3/1/DiscoveryServiceSpecification/SSP-001
               - https://admin-shell.io/aas/API/3/2/DiscoveryServiceSpecification/SSP-001
+              - https://admin-shell.io/aas/API/3/1/DiscoveryServiceSpecification/SSP-002
               - https://admin-shell.io/aas/API/3/2/DiscoveryServiceSpecification/SSP-002
               - https://admin-shell.io/aas/API/3/0/AssetAdministrationShellRepositoryServiceSpecification/SSP-001
               - https://admin-shell.io/aas/API/3/1/AssetAdministrationShellRepositoryServiceSpecification/SSP-001
@@ -3203,6 +3200,9 @@ components:
               - https://admin-shell.io/aas/API/3/2/AssetAdministrationShellRepositoryServiceSpecification/SSP-002
               - https://admin-shell.io/aas/API/3/1/AssetAdministrationShellRepositoryServiceSpecification/SSP-003
               - https://admin-shell.io/aas/API/3/2/AssetAdministrationShellRepositoryServiceSpecification/SSP-003
+              - https://admin-shell.io/aas/API/3/2/AssetAdministrationShellRepositoryServiceSpecification/SSP-004
+              - https://admin-shell.io/aas/API/3/2/AssetAdministrationShellRepositoryServiceSpecification/SSP-005
+              - https://admin-shell.io/aas/API/3/2/AssetAdministrationShellRepositoryServiceSpecification/SSP-006
               - https://admin-shell.io/aas/API/3/0/SubmodelRepositoryServiceSpecification/SSP-001
               - https://admin-shell.io/aas/API/3/1/SubmodelRepositoryServiceSpecification/SSP-001
               - https://admin-shell.io/aas/API/3/2/SubmodelRepositoryServiceSpecification/SSP-001
@@ -3217,11 +3217,14 @@ components:
               - https://admin-shell.io/aas/API/3/2/SubmodelRepositoryServiceSpecification/SSP-004
               - https://admin-shell.io/aas/API/3/1/SubmodelRepositoryServiceSpecification/SSP-005
               - https://admin-shell.io/aas/API/3/2/SubmodelRepositoryServiceSpecification/SSP-005
+              - https://admin-shell.io/aas/API/3/2/SubmodelRepositoryServiceSpecification/SSP-006
+              - https://admin-shell.io/aas/API/3/2/SubmodelRepositoryServiceSpecification/SSP-007
               - https://admin-shell.io/aas/API/3/0/ConceptDescriptionRepositoryServiceSpecification/SSP-001
               - https://admin-shell.io/aas/API/3/1/ConceptDescriptionRepositoryServiceSpecification/SSP-001
               - https://admin-shell.io/aas/API/3/2/ConceptDescriptionRepositoryServiceSpecification/SSP-001
               - https://admin-shell.io/aas/API/3/1/ConceptDescriptionRepositoryServiceSpecification/SSP-002
               - https://admin-shell.io/aas/API/3/2/ConceptDescriptionRepositoryServiceSpecification/SSP-002
+              - https://admin-shell.io/aas/API/3/2/ConceptDescriptionRepositoryServiceSpecification/SSP-003
       type: object
   responses:
     default:
