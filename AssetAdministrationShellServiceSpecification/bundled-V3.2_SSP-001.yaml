@@ -183,11 +183,12 @@ paths:
             schema:
               type: object
               properties:
-                fileName:
-                  type: string
                 file:
                   type: string
                   format: binary
+                  description: Binary content. A source filename, if supplied, is conveyed in the `filename` parameter of this part's `Content-Disposition` header.
+              required:
+                - file
             encoding:
               file:
                 contentType: application/octet-stream
@@ -1271,11 +1272,12 @@ paths:
             schema:
               type: object
               properties:
-                fileName:
-                  type: string
                 file:
                   type: string
                   format: binary
+                  description: Binary content. A source filename, if supplied, is conveyed in the `filename` parameter of this part's `Content-Disposition` header.
+              required:
+                - file
             encoding:
               file:
                 contentType: application/octet-stream
@@ -1391,7 +1393,7 @@ paths:
           $ref: '#/components/responses/internal-server-error'
         default:
           $ref: '#/components/responses/default'
-  /aas/submodels/{submodelIdentifier}/submodel-elements/{idShortPath}/invoke-asnyc:
+  /aas/submodels/{submodelIdentifier}/submodel-elements/{idShortPath}/invoke-async:
     parameters:
       - $ref: '#/components/parameters/SubmodelIdentifier'
       - $ref: '#/components/parameters/IdShortPath'
@@ -1460,7 +1462,6 @@ paths:
   /aas/submodels/{submodelIdentifier}/submodel-elements/{idShortPath}/operation-status/{handleId}:
     parameters:
       - $ref: '#/components/parameters/SubmodelIdentifier'
-      - $ref: '#/components/parameters/AssetAdministrationShellIdentifier'
       - $ref: '#/components/parameters/IdShortPath'
       - $ref: '#/components/parameters/HandleId'
     get:
@@ -1494,7 +1495,6 @@ paths:
   /aas/submodels/{submodelIdentifier}/submodel-elements/{idShortPath}/operation-results/{handleId}:
     parameters:
       - $ref: '#/components/parameters/SubmodelIdentifier'
-      - $ref: '#/components/parameters/AssetAdministrationShellIdentifier'
       - $ref: '#/components/parameters/IdShortPath'
       - $ref: '#/components/parameters/HandleId'
     get:
@@ -1526,7 +1526,6 @@ paths:
   /aas/submodels/{submodelIdentifier}/submodel-elements/{idShortPath}/operation-results/{handleId}/$value:
     parameters:
       - $ref: '#/components/parameters/SubmodelIdentifier'
-      - $ref: '#/components/parameters/AssetAdministrationShellIdentifier'
       - $ref: '#/components/parameters/IdShortPath'
       - $ref: '#/components/parameters/HandleId'
     get:
@@ -2995,7 +2994,6 @@ components:
               - https://admin-shell.io/aas/API/3/0/AasxFileServerServiceSpecification/SSP-001
               - https://admin-shell.io/aas/API/3/1/AasxFileServerServiceSpecification/SSP-001
               - https://admin-shell.io/aas/API/3/2/AasxFileServerServiceSpecification/SSP-001
-              - https://admin-shell.io/aas/API/3/1/AasxFileServerServiceSpecification/SSP-002
               - https://admin-shell.io/aas/API/3/2/AasxFileServerServiceSpecification/SSP-002
               - https://admin-shell.io/aas/API/3/0/AssetAdministrationShellRegistryServiceSpecification/SSP-001
               - https://admin-shell.io/aas/API/3/1/AssetAdministrationShellRegistryServiceSpecification/SSP-001
@@ -3022,6 +3020,7 @@ components:
               - https://admin-shell.io/aas/API/3/0/DiscoveryServiceSpecification/SSP-001
               - https://admin-shell.io/aas/API/3/1/DiscoveryServiceSpecification/SSP-001
               - https://admin-shell.io/aas/API/3/2/DiscoveryServiceSpecification/SSP-001
+              - https://admin-shell.io/aas/API/3/1/DiscoveryServiceSpecification/SSP-002
               - https://admin-shell.io/aas/API/3/2/DiscoveryServiceSpecification/SSP-002
               - https://admin-shell.io/aas/API/3/0/AssetAdministrationShellRepositoryServiceSpecification/SSP-001
               - https://admin-shell.io/aas/API/3/1/AssetAdministrationShellRepositoryServiceSpecification/SSP-001
@@ -3031,6 +3030,9 @@ components:
               - https://admin-shell.io/aas/API/3/2/AssetAdministrationShellRepositoryServiceSpecification/SSP-002
               - https://admin-shell.io/aas/API/3/1/AssetAdministrationShellRepositoryServiceSpecification/SSP-003
               - https://admin-shell.io/aas/API/3/2/AssetAdministrationShellRepositoryServiceSpecification/SSP-003
+              - https://admin-shell.io/aas/API/3/2/AssetAdministrationShellRepositoryServiceSpecification/SSP-004
+              - https://admin-shell.io/aas/API/3/2/AssetAdministrationShellRepositoryServiceSpecification/SSP-005
+              - https://admin-shell.io/aas/API/3/2/AssetAdministrationShellRepositoryServiceSpecification/SSP-006
               - https://admin-shell.io/aas/API/3/0/SubmodelRepositoryServiceSpecification/SSP-001
               - https://admin-shell.io/aas/API/3/1/SubmodelRepositoryServiceSpecification/SSP-001
               - https://admin-shell.io/aas/API/3/2/SubmodelRepositoryServiceSpecification/SSP-001
@@ -3045,11 +3047,14 @@ components:
               - https://admin-shell.io/aas/API/3/2/SubmodelRepositoryServiceSpecification/SSP-004
               - https://admin-shell.io/aas/API/3/1/SubmodelRepositoryServiceSpecification/SSP-005
               - https://admin-shell.io/aas/API/3/2/SubmodelRepositoryServiceSpecification/SSP-005
+              - https://admin-shell.io/aas/API/3/2/SubmodelRepositoryServiceSpecification/SSP-006
+              - https://admin-shell.io/aas/API/3/2/SubmodelRepositoryServiceSpecification/SSP-007
               - https://admin-shell.io/aas/API/3/0/ConceptDescriptionRepositoryServiceSpecification/SSP-001
               - https://admin-shell.io/aas/API/3/1/ConceptDescriptionRepositoryServiceSpecification/SSP-001
               - https://admin-shell.io/aas/API/3/2/ConceptDescriptionRepositoryServiceSpecification/SSP-001
               - https://admin-shell.io/aas/API/3/1/ConceptDescriptionRepositoryServiceSpecification/SSP-002
               - https://admin-shell.io/aas/API/3/2/ConceptDescriptionRepositoryServiceSpecification/SSP-002
+              - https://admin-shell.io/aas/API/3/2/ConceptDescriptionRepositoryServiceSpecification/SSP-003
       type: object
   responses:
     default:
@@ -3165,15 +3170,6 @@ components:
       name: idShortPath
       in: path
       description: IdShort path to the submodel element (dot-separated)
-      required: true
-      style: simple
-      explode: false
-      schema:
-        type: string
-    AssetAdministrationShellIdentifier:
-      name: aasIdentifier
-      in: path
-      description: The Asset Administration Shell’s unique id (UTF8-BASE64-URL-encoded)
       required: true
       style: simple
       explode: false

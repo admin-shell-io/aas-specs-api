@@ -28,6 +28,7 @@ paths:
         - $ref: '#/components/parameters/Limit'
         - $ref: '#/components/parameters/Cursor'
       requestBody:
+        required: true
         content:
           application/json:
             schema:
@@ -107,17 +108,17 @@ components:
         $not:
           $ref: '#/components/schemas/logicalExpression'
         $eq:
-          $ref: '#/components/schemas/comparisonItems'
+          $ref: '#/components/schemas/equalityComparisonItems'
         $ne:
-          $ref: '#/components/schemas/comparisonItems'
+          $ref: '#/components/schemas/equalityComparisonItems'
         $gt:
-          $ref: '#/components/schemas/comparisonItems'
+          $ref: '#/components/schemas/orderedComparisonItems'
         $ge:
-          $ref: '#/components/schemas/comparisonItems'
+          $ref: '#/components/schemas/orderedComparisonItems'
         $lt:
-          $ref: '#/components/schemas/comparisonItems'
+          $ref: '#/components/schemas/orderedComparisonItems'
         $le:
-          $ref: '#/components/schemas/comparisonItems'
+          $ref: '#/components/schemas/orderedComparisonItems'
         $contains:
           $ref: '#/components/schemas/stringItems'
         $starts-with:
@@ -169,17 +170,17 @@ components:
           items:
             $ref: '#/components/schemas/matchExpression'
         $eq:
-          $ref: '#/components/schemas/comparisonItems'
+          $ref: '#/components/schemas/equalityComparisonItems'
         $ne:
-          $ref: '#/components/schemas/comparisonItems'
+          $ref: '#/components/schemas/equalityComparisonItems'
         $gt:
-          $ref: '#/components/schemas/comparisonItems'
+          $ref: '#/components/schemas/orderedComparisonItems'
         $ge:
-          $ref: '#/components/schemas/comparisonItems'
+          $ref: '#/components/schemas/orderedComparisonItems'
         $lt:
-          $ref: '#/components/schemas/comparisonItems'
+          $ref: '#/components/schemas/orderedComparisonItems'
         $le:
-          $ref: '#/components/schemas/comparisonItems'
+          $ref: '#/components/schemas/orderedComparisonItems'
         $contains:
           $ref: '#/components/schemas/stringItems'
         $starts-with:
@@ -188,8 +189,6 @@ components:
           $ref: '#/components/schemas/stringItems'
         $regex:
           $ref: '#/components/schemas/stringItems'
-        $boolean:
-          type: boolean
       oneOf:
         - required:
             - $eq
@@ -212,32 +211,54 @@ components:
         - required:
             - $regex
         - required:
-            - $boolean
-        - required:
             - $match
       additionalProperties: false
-    modelStringPattern:
+    FieldIdentifier:
       type: string
-      pattern: ^(?:\$aas#(?:idShort|id|assetInformation\.assetKind|assetInformation\.assetType|assetInformation\.globalAssetId|assetInformation\.specificAssetIds\[[0-9]*\]\.(?:name|value|externalSubjectId(?:\.(?:type|keys\[[0-9]*\]\.(?:type|value)))?)|submodels\[[0-9]*\]\.(?:type|keys\[[0-9]*\]\.(?:type|value)))|\$sm#(?:semanticId(?:\.(?:type|keys\[[0-9]*\]\.(?:type|value)))?|idShort|id)|\$sme(?:\.[A-Za-z](?:[A-Za-z0-9_-]*[A-Za-z0-9_])?(?:\[[0-9]*\])*(?:\.[A-Za-z](?:[A-Za-z0-9_-]*[A-Za-z0-9_])?(?:\[[0-9]*\])*)*)?#(?:semanticId(?:\.(?:type|keys\[[0-9]*\]\.(?:type|value)))?|idShort|value|valueType|language)|\$cd#(?:idShort|id)|\$aasdesc#(?:idShort|id|assetKind|assetType|globalAssetId|specificAssetIds\[[0-9]*\]\.(?:name|value|externalSubjectId(?:\.(?:type|keys\[[0-9]*\]\.(?:type|value)))?)|endpoints\[[0-9]*\]\.(?:interface|protocolinformation\.href)|submodelDescriptors\[[0-9]*\]\.(?:semanticId(?:\.(?:type|keys\[[0-9]*\]\.(?:type|value)))?|idShort|id|endpoints\[[0-9]*\]\.(?:interface|protocolinformation\.href)))|\$smdesc#(?:semanticId(?:\.(?:type|keys\[[0-9]*\]\.(?:type|value)))?|idShort|id|endpoints\[[0-9]*\]\.(?:interface|protocolinformation\.href)))$
+      pattern: ^(?:\$aas#(?:idShort|id|assetInformation\.assetKind|assetInformation\.assetType|assetInformation\.globalAssetId|assetInformation\.specificAssetIds\[(?:0|[1-9][0-9]*)?\]\.(?:name|value|externalSubjectId(?:\.(?:type|keys\[(?:0|[1-9][0-9]*)?\]\.(?:type|value)))?)|submodels\[(?:0|[1-9][0-9]*)?\](?:\.(?:type|keys\[(?:0|[1-9][0-9]*)?\]\.(?:type|value)))?)|\$sm#(?:semanticId(?:\.(?:type|keys\[(?:0|[1-9][0-9]*)?\]\.(?:type|value)))?|supplementalSemanticIds(?:\[(?:0|[1-9][0-9]*)?\])?(?:\.(?:type|keys\[(?:0|[1-9][0-9]*)?\]\.(?:type|value)))?|idShort|id)|\$sme(?:\.[A-Za-z](?:[A-Za-z0-9_-]*[A-Za-z0-9_])?(?:\[(?:0|[1-9][0-9]*)?\])*(?:\.[A-Za-z](?:[A-Za-z0-9_-]*[A-Za-z0-9_])?(?:\[(?:0|[1-9][0-9]*)?\])*)*)?#(?:semanticId(?:\.(?:type|keys\[(?:0|[1-9][0-9]*)?\]\.(?:type|value)))?|supplementalSemanticIds(?:\[(?:0|[1-9][0-9]*)?\])?(?:\.(?:type|keys\[(?:0|[1-9][0-9]*)?\]\.(?:type|value)))?|idShort|value|valueType|language)|\$cd#(?:idShort|id)|\$aasdesc#(?:idShort|id|assetKind|assetType|globalAssetId|specificAssetIds\[(?:0|[1-9][0-9]*)?\]\.(?:name|value|externalSubjectId(?:\.(?:type|keys\[(?:0|[1-9][0-9]*)?\]\.(?:type|value)))?)|endpoints\[(?:0|[1-9][0-9]*)?\]\.(?:interface|protocolinformation\.href)|submodelDescriptors\[(?:0|[1-9][0-9]*)?\]\.(?:semanticId(?:\.(?:type|keys\[(?:0|[1-9][0-9]*)?\]\.(?:type|value)))?|supplementalSemanticIds(?:\[(?:0|[1-9][0-9]*)?\])?(?:\.(?:type|keys\[(?:0|[1-9][0-9]*)?\]\.(?:type|value)))?|idShort|id|endpoints\[(?:0|[1-9][0-9]*)?\]\.(?:interface|protocolinformation\.href)))|\$smdesc#(?:semanticId(?:\.(?:type|keys\[(?:0|[1-9][0-9]*)?\]\.(?:type|value)))?|supplementalSemanticIds(?:\[(?:0|[1-9][0-9]*)?\])?(?:\.(?:type|keys\[(?:0|[1-9][0-9]*)?\]\.(?:type|value)))?|idShort|id|endpoints\[(?:0|[1-9][0-9]*)?\]\.(?:interface|protocolinformation\.href)))$
     standardString:
       type: string
-      pattern: ^(?!\$).*
+      minLength: 1
+    attributeItem:
+      type: object
+      properties:
+        CLAIM:
+          type: string
+        GLOBAL:
+          type: string
+          enum:
+            - LOCALNOW
+            - UTCNOW
+            - CLIENTNOW
+            - ANONYMOUS
+        REFERENCE:
+          type: string
+      oneOf:
+        - required:
+            - CLAIM
+        - required:
+            - GLOBAL
+        - required:
+            - REFERENCE
+      additionalProperties: false
     hexLiteralPattern:
       type: string
       pattern: ^16#[0-9A-F]+$
     dateTimeLiteralPattern:
       type: string
-      format: date-time
+      pattern: ^(?:(?:[0-9]{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12][0-9]|3[01])|(?:0[469]|11)-(?:0[1-9]|[12][0-9]|30)|02-(?:0[1-9]|1[0-9]|2[0-8])))|(?:(?:[0-9]{2}(?:0[48]|[2468][048]|[13579][26])|(?:[02468][048]|[13579][26])00)-02-29))T?(?:(?:[01][0-9]|2[0-3]):[0-5][0-9](?::[0-5][0-9])?(?:\.[0-9]+)?|24:00(?::00)?(?:\.0+)?)(?:Z|[+-](?:(?:0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$
     timeLiteralPattern:
       type: string
-      pattern: ^[0-9][0-9]:[0-9][0-9](:[0-9][0-9])?$
+      pattern: ^(?:(?:[01][0-9]|2[0-3]):[0-5][0-9](?::[0-5][0-9])?(?:\.[0-9]+)?|24:00(?::00)?(?:\.0+)?)(?:Z|[+-](?:(?:0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$
     Value:
       type: object
       properties:
         $field:
-          $ref: '#/components/schemas/modelStringPattern'
+          $ref: '#/components/schemas/FieldIdentifier'
         $strVal:
           $ref: '#/components/schemas/standardString'
+        $attribute:
+          $ref: '#/components/schemas/attributeItem'
         $numVal:
           type: number
         $hexVal:
@@ -257,17 +278,19 @@ components:
         $boolCast:
           $ref: '#/components/schemas/Value'
         $dateTimeCast:
-          $ref: '#/components/schemas/Value'
+          $ref: '#/components/schemas/stringValue'
         $timeCast:
-          $ref: '#/components/schemas/Value'
+          anyOf:
+            - $ref: '#/components/schemas/stringValue'
+            - $ref: '#/components/schemas/dateTimeOperand'
         $dayOfWeek:
-          $ref: '#/components/schemas/dateTimeLiteralPattern'
+          $ref: '#/components/schemas/dateTimeOperand'
         $dayOfMonth:
-          $ref: '#/components/schemas/dateTimeLiteralPattern'
+          $ref: '#/components/schemas/dateTimeOperand'
         $month:
-          $ref: '#/components/schemas/dateTimeLiteralPattern'
+          $ref: '#/components/schemas/dateTimeOperand'
         $year:
-          $ref: '#/components/schemas/dateTimeLiteralPattern'
+          $ref: '#/components/schemas/dateTimeOperand'
       oneOf:
         - required:
             - $field
@@ -306,21 +329,17 @@ components:
         - required:
             - $year
       additionalProperties: false
-    comparisonItems:
-      type: array
-      minItems: 2
-      maxItems: 2
-      items:
-        $ref: '#/components/schemas/Value'
     stringValue:
       type: object
       properties:
         $field:
-          $ref: '#/components/schemas/modelStringPattern'
+          $ref: '#/components/schemas/FieldIdentifier'
         $strVal:
           $ref: '#/components/schemas/standardString'
         $strCast:
           $ref: '#/components/schemas/Value'
+        $attribute:
+          $ref: '#/components/schemas/attributeItem'
       oneOf:
         - required:
             - $field
@@ -328,6 +347,37 @@ components:
             - $strVal
         - required:
             - $strCast
+        - required:
+            - $attribute
+      additionalProperties: false
+    dateTimeAttributeItem:
+      type: object
+      properties:
+        GLOBAL:
+          type: string
+          enum:
+            - LOCALNOW
+            - UTCNOW
+            - CLIENTNOW
+      required:
+        - GLOBAL
+      additionalProperties: false
+    dateTimeOperand:
+      type: object
+      properties:
+        $dateTimeVal:
+          $ref: '#/components/schemas/dateTimeLiteralPattern'
+        $dateTimeCast:
+          $ref: '#/components/schemas/stringValue'
+        $attribute:
+          $ref: '#/components/schemas/dateTimeAttributeItem'
+      oneOf:
+        - required:
+            - $dateTimeVal
+        - required:
+            - $dateTimeCast
+        - required:
+            - $attribute
       additionalProperties: false
     stringItems:
       type: array
@@ -335,6 +385,153 @@ components:
       maxItems: 2
       items:
         $ref: '#/components/schemas/stringValue'
+    numericalOperand:
+      type: object
+      properties:
+        $numVal:
+          type: number
+        $numCast:
+          $ref: '#/components/schemas/Value'
+        $dayOfWeek:
+          $ref: '#/components/schemas/dateTimeOperand'
+        $dayOfMonth:
+          $ref: '#/components/schemas/dateTimeOperand'
+        $month:
+          $ref: '#/components/schemas/dateTimeOperand'
+        $year:
+          $ref: '#/components/schemas/dateTimeOperand'
+      oneOf:
+        - required:
+            - $numVal
+        - required:
+            - $numCast
+        - required:
+            - $dayOfWeek
+        - required:
+            - $dayOfMonth
+        - required:
+            - $month
+        - required:
+            - $year
+      additionalProperties: false
+    fieldOperand:
+      type: object
+      properties:
+        $field:
+          $ref: '#/components/schemas/FieldIdentifier'
+      required:
+        - $field
+      additionalProperties: false
+    numericalComparisonItems:
+      type: array
+      minItems: 2
+      maxItems: 2
+      items:
+        oneOf:
+          - $ref: '#/components/schemas/numericalOperand'
+          - $ref: '#/components/schemas/fieldOperand'
+    hexOperand:
+      type: object
+      properties:
+        $hexVal:
+          $ref: '#/components/schemas/hexLiteralPattern'
+        $hexCast:
+          $ref: '#/components/schemas/Value'
+      oneOf:
+        - required:
+            - $hexVal
+        - required:
+            - $hexCast
+      additionalProperties: false
+    hexComparisonItems:
+      type: array
+      minItems: 2
+      maxItems: 2
+      items:
+        oneOf:
+          - $ref: '#/components/schemas/hexOperand'
+          - $ref: '#/components/schemas/fieldOperand'
+    boolOperand:
+      type: object
+      properties:
+        $boolean:
+          type: boolean
+        $boolCast:
+          $ref: '#/components/schemas/Value'
+      oneOf:
+        - required:
+            - $boolean
+        - required:
+            - $boolCast
+      additionalProperties: false
+    boolComparisonItems:
+      type: array
+      minItems: 2
+      maxItems: 2
+      items:
+        oneOf:
+          - $ref: '#/components/schemas/boolOperand'
+          - $ref: '#/components/schemas/fieldOperand'
+    dateTimeComparisonItems:
+      type: array
+      minItems: 2
+      maxItems: 2
+      items:
+        oneOf:
+          - $ref: '#/components/schemas/dateTimeOperand'
+          - $ref: '#/components/schemas/fieldOperand'
+    timeOperand:
+      type: object
+      properties:
+        $timeVal:
+          $ref: '#/components/schemas/timeLiteralPattern'
+        $timeCast:
+          anyOf:
+            - $ref: '#/components/schemas/stringValue'
+            - $ref: '#/components/schemas/dateTimeOperand'
+      oneOf:
+        - required:
+            - $timeVal
+        - required:
+            - $timeCast
+      additionalProperties: false
+    timeComparisonItems:
+      type: array
+      minItems: 2
+      maxItems: 2
+      items:
+        oneOf:
+          - $ref: '#/components/schemas/timeOperand'
+          - $ref: '#/components/schemas/fieldOperand'
+    equalityComparisonItems:
+      anyOf:
+        - $ref: '#/components/schemas/stringItems'
+        - $ref: '#/components/schemas/numericalComparisonItems'
+        - $ref: '#/components/schemas/hexComparisonItems'
+        - $ref: '#/components/schemas/boolComparisonItems'
+        - $ref: '#/components/schemas/dateTimeComparisonItems'
+        - $ref: '#/components/schemas/timeComparisonItems'
+    orderedComparisonItems:
+      anyOf:
+        - $ref: '#/components/schemas/stringItems'
+        - $ref: '#/components/schemas/numericalComparisonItems'
+        - $ref: '#/components/schemas/hexComparisonItems'
+        - $ref: '#/components/schemas/dateTimeComparisonItems'
+        - $ref: '#/components/schemas/timeComparisonItems'
+    FragmentFieldIdentifier:
+      type: string
+      pattern: ^(?:\$aas#(?:idShort|assetInformation\.assetType|assetInformation\.globalAssetId|assetInformation\.specificAssetIds(?:\[(?:0|[1-9][0-9]*)?\](?:\.externalSubjectId(?:\.keys(?:\[(?:0|[1-9][0-9]*)?\])?)?)?)?|submodels(?:\[(?:0|[1-9][0-9]*)?\](?:\.keys(?:\[(?:0|[1-9][0-9]*)?\])?)?)?)|\$sm#(?:semanticId(?:\.keys(?:\[(?:0|[1-9][0-9]*)?\])?)?|supplementalSemanticIds(?:\[(?:0|[1-9][0-9]*)?\](?:\.keys(?:\[(?:0|[1-9][0-9]*)?\])?)?)?|idShort)|\$sme(?:\.[A-Za-z](?:[A-Za-z0-9_-]*[A-Za-z0-9_])?(?:\[(?:0|[1-9][0-9]*)?\])*(?:\.[A-Za-z](?:[A-Za-z0-9_-]*[A-Za-z0-9_])?(?:\[(?:0|[1-9][0-9]*)?\])*)*)?(?:#(?:semanticId(?:\.keys(?:\[(?:0|[1-9][0-9]*)?\])?)?|supplementalSemanticIds(?:\[(?:0|[1-9][0-9]*)?\](?:\.keys(?:\[(?:0|[1-9][0-9]*)?\])?)?)?|idShort|value|valueType|language))?|\$cd#idShort|\$aasdesc#(?:idShort|description|displayName|extension|administration|assetKind|assetType|globalAssetId|specificAssetIds(?:\[(?:0|[1-9][0-9]*)?\](?:\.externalSubjectId(?:\.keys(?:\[(?:0|[1-9][0-9]*)?\])?)?)?)?|endpoints(?:\[(?:0|[1-9][0-9]*)?\])?|submodelDescriptors(?:\[(?:0|[1-9][0-9]*)?\](?:\.(?:semanticId(?:\.keys(?:\[(?:0|[1-9][0-9]*)?\])?)?|supplementalSemanticIds(?:\[(?:0|[1-9][0-9]*)?\](?:\.keys(?:\[(?:0|[1-9][0-9]*)?\])?)?)?|idShort|endpoints(?:\[(?:0|[1-9][0-9]*)?\])?))?)?)|\$smdesc#(?:semanticId(?:\.keys(?:\[(?:0|[1-9][0-9]*)?\])?)?|supplementalSemanticIds(?:\[(?:0|[1-9][0-9]*)?\](?:\.keys(?:\[(?:0|[1-9][0-9]*)?\])?)?)?|idShort|endpoints(?:\[(?:0|[1-9][0-9]*)?\])?))$
+    QueryFilter:
+      type: object
+      properties:
+        $fragment:
+          $ref: '#/components/schemas/FragmentFieldIdentifier'
+        $condition:
+          $ref: '#/components/schemas/logicalExpression'
+      required:
+        - $fragment
+        - $condition
+      additionalProperties: false
     Query:
       type: object
       properties:
@@ -343,6 +540,10 @@ components:
           pattern: ^id$
         $condition:
           $ref: '#/components/schemas/logicalExpression'
+        $filters:
+          type: array
+          items:
+            $ref: '#/components/schemas/QueryFilter'
       required:
         - $condition
       additionalProperties: false
@@ -527,7 +728,7 @@ components:
               items:
                 $ref: '#/components/schemas/Reference'
     Descriptor:
-      example: '{ "endpoints": [ { "protocolInformation": { "href": "https://localhost:1234/api/v3.0/aas", "endpointProtocolVersion": ["1.1"] }, "interface": "AAS-3.0" }, { "protocolInformation": { "href": "opc.tcp://localhost:4840" }, "interface": "AAS-3.0" }, { "protocolInformation": { "href": "https://localhost:5678", "endpointProtocolVersion": ["1.1"], "subprotocol": "OPC UA Basic SOAP", "subprotocolBody": "ns=2;s=MyAAS", "subprotocolBodyEncoding": "application/soap+xml" }, "interface": "AAS-3.0" } ] }'
+      example: '{ "endpoints": [ { "protocolInformation": { "href": "https://localhost:1234/api/v3.0/aas", "endpointProtocol": "HTTP", "endpointProtocolVersion": ["1.1"] }, "interface": "AAS-3.0" }, { "protocolInformation": { "href": "opc.tcp://localhost:4840" }, "interface": "AAS-3.0" }, { "protocolInformation": { "href": "https://localhost:5678", "endpointProtocol": "HTTP", "endpointProtocolVersion": ["1.1"], "subprotocol": "OPC UA Basic SOAP", "subprotocolBody": "ns=2;s=MyAAS", "subprotocolBodyEncoding": "application/soap+xml" }, "interface": "AAS-3.0" } ] }'
       properties:
         description:
           type: array
@@ -904,7 +1105,7 @@ components:
         - id
         - endpoints
       type: object
-      example: '{ "id": "https://admin-shell.io/zvei/nameplate/1/0/Nameplate", "endpoints": [ { "href": { "href": "https://localhost:1234/api/v3.0/submodel", "endpointProtocol": "HTTP", "endpointProtocolVersion": ["1.1"] }, "interface": "AAS-3.0" }, { "protocolInformation": { "href": "opc.tcp://localhost:4840" }, "interface": "AAS-3.0" }, { "protocolInformation": { "href": "https://localhost:5678", "endpointProtocol": "HTTP", "endpointProtocolVersion": ["1.1"], "subprotocol": "OPC UA Basic SOAP", "subprotocolBody": "ns=2;s=MyAAS", "subprotocolBodyEncoding": "application/soap+xml" }, "interface": "AAS-3.0" } ] }'
+      example: '{ "id": "https://admin-shell.io/zvei/nameplate/1/0/Nameplate", "endpoints": [ { "protocolInformation": { "href": "https://localhost:1234/api/v3.0/submodel", "endpointProtocol": "HTTP", "endpointProtocolVersion": ["1.1"] }, "interface": "AAS-3.0" }, { "protocolInformation": { "href": "opc.tcp://localhost:4840" }, "interface": "AAS-3.0" }, { "protocolInformation": { "href": "https://localhost:5678", "endpointProtocol": "HTTP", "endpointProtocolVersion": ["1.1"], "subprotocol": "OPC UA Basic SOAP", "subprotocolBody": "ns=2;s=MyAAS", "subprotocolBodyEncoding": "application/soap+xml" }, "interface": "AAS-3.0" } ] }'
     QueryResultSubmodelDescriptor:
       type: object
       properties:
@@ -962,7 +1163,6 @@ components:
               - https://admin-shell.io/aas/API/3/0/AasxFileServerServiceSpecification/SSP-001
               - https://admin-shell.io/aas/API/3/1/AasxFileServerServiceSpecification/SSP-001
               - https://admin-shell.io/aas/API/3/2/AasxFileServerServiceSpecification/SSP-001
-              - https://admin-shell.io/aas/API/3/1/AasxFileServerServiceSpecification/SSP-002
               - https://admin-shell.io/aas/API/3/2/AasxFileServerServiceSpecification/SSP-002
               - https://admin-shell.io/aas/API/3/0/AssetAdministrationShellRegistryServiceSpecification/SSP-001
               - https://admin-shell.io/aas/API/3/1/AssetAdministrationShellRegistryServiceSpecification/SSP-001
@@ -989,6 +1189,7 @@ components:
               - https://admin-shell.io/aas/API/3/0/DiscoveryServiceSpecification/SSP-001
               - https://admin-shell.io/aas/API/3/1/DiscoveryServiceSpecification/SSP-001
               - https://admin-shell.io/aas/API/3/2/DiscoveryServiceSpecification/SSP-001
+              - https://admin-shell.io/aas/API/3/1/DiscoveryServiceSpecification/SSP-002
               - https://admin-shell.io/aas/API/3/2/DiscoveryServiceSpecification/SSP-002
               - https://admin-shell.io/aas/API/3/0/AssetAdministrationShellRepositoryServiceSpecification/SSP-001
               - https://admin-shell.io/aas/API/3/1/AssetAdministrationShellRepositoryServiceSpecification/SSP-001
@@ -998,6 +1199,9 @@ components:
               - https://admin-shell.io/aas/API/3/2/AssetAdministrationShellRepositoryServiceSpecification/SSP-002
               - https://admin-shell.io/aas/API/3/1/AssetAdministrationShellRepositoryServiceSpecification/SSP-003
               - https://admin-shell.io/aas/API/3/2/AssetAdministrationShellRepositoryServiceSpecification/SSP-003
+              - https://admin-shell.io/aas/API/3/2/AssetAdministrationShellRepositoryServiceSpecification/SSP-004
+              - https://admin-shell.io/aas/API/3/2/AssetAdministrationShellRepositoryServiceSpecification/SSP-005
+              - https://admin-shell.io/aas/API/3/2/AssetAdministrationShellRepositoryServiceSpecification/SSP-006
               - https://admin-shell.io/aas/API/3/0/SubmodelRepositoryServiceSpecification/SSP-001
               - https://admin-shell.io/aas/API/3/1/SubmodelRepositoryServiceSpecification/SSP-001
               - https://admin-shell.io/aas/API/3/2/SubmodelRepositoryServiceSpecification/SSP-001
@@ -1012,11 +1216,14 @@ components:
               - https://admin-shell.io/aas/API/3/2/SubmodelRepositoryServiceSpecification/SSP-004
               - https://admin-shell.io/aas/API/3/1/SubmodelRepositoryServiceSpecification/SSP-005
               - https://admin-shell.io/aas/API/3/2/SubmodelRepositoryServiceSpecification/SSP-005
+              - https://admin-shell.io/aas/API/3/2/SubmodelRepositoryServiceSpecification/SSP-006
+              - https://admin-shell.io/aas/API/3/2/SubmodelRepositoryServiceSpecification/SSP-007
               - https://admin-shell.io/aas/API/3/0/ConceptDescriptionRepositoryServiceSpecification/SSP-001
               - https://admin-shell.io/aas/API/3/1/ConceptDescriptionRepositoryServiceSpecification/SSP-001
               - https://admin-shell.io/aas/API/3/2/ConceptDescriptionRepositoryServiceSpecification/SSP-001
               - https://admin-shell.io/aas/API/3/1/ConceptDescriptionRepositoryServiceSpecification/SSP-002
               - https://admin-shell.io/aas/API/3/2/ConceptDescriptionRepositoryServiceSpecification/SSP-002
+              - https://admin-shell.io/aas/API/3/2/ConceptDescriptionRepositoryServiceSpecification/SSP-003
       type: object
   responses:
     default:

@@ -15,7 +15,7 @@
     const GITHUB_API_BASE = `https://api.github.com/repos/${REPO}`;
 
     // Version whose spec files the static links in index.html point to.
-    const DEFAULT_VERSION = 'v3.2.0';
+    const DEFAULT_VERSION = 'v3.2.1';
 
     // Oldest major version the viewers support (older tags use another layout).
     const MIN_MAJOR = 3;
@@ -92,7 +92,8 @@
         'v3.1.1': SSP_V3_1,
         'v3.1.2': SSP_V3_1,
         'v3.1.3': SSP_V3_1,
-        'v3.2.0': SSP_V3_2
+        'v3.2.0': SSP_V3_2,
+        'v3.2.1': SSP_V3_2
     };
 
     const TAG_PATTERN = /^v(\d+)\.(\d+)(?:\.(\d+))?$/;

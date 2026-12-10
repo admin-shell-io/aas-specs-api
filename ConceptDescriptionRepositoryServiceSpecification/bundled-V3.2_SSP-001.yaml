@@ -53,6 +53,8 @@ paths:
           explode: true
           schema:
             type: string
+        - $ref: '#/components/parameters/CreatedFrom'
+        - $ref: '#/components/parameters/UpdatedFrom'
         - $ref: '#/components/parameters/Limit'
         - $ref: '#/components/parameters/Cursor'
       responses:
@@ -111,9 +113,9 @@ paths:
       tags:
         - Concept Description Repository API
       summary: Returns all Concept Descriptions that have been changed recently
-      operationId: GetAllConceptDescriptionRecentChanges
+      operationId: GetAllConceptDescriptionsRecentChanges
       x-semanticIds:
-        - https://admin-shell.io/aas/API/GetAllConceptDescriptionRecentChanges/3/2
+        - https://admin-shell.io/aas/API/GetAllConceptDescriptionsRecentChanges/3/2
       parameters:
         - $ref: '#/components/parameters/CreatedFrom'
         - $ref: '#/components/parameters/UpdatedFrom'
@@ -125,7 +127,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: ../Part2-API-Schemas/openapi.yaml#/components/schemas/GetAllConceptDescriptionsRecentChangesResult
+                $ref: '#/components/schemas/GetAllConceptDescriptionsRecentChangesResult'
         '400':
           $ref: '#/components/responses/bad-request'
         '401':
@@ -321,21 +323,6 @@ paths:
           $ref: '#/components/responses/forbidden'
 components:
   parameters:
-    Limit:
-      name: limit
-      in: query
-      description: The maximum number of elements in the response array
-      required: false
-      schema:
-        type: integer
-        minimum: 1
-    Cursor:
-      name: cursor
-      in: query
-      description: A server-generated identifier retrieved from pagingMetadata that specifies from which position the result listing should continue
-      required: false
-      schema:
-        type: string
     CreatedFrom:
       name: createdFrom
       in: query
@@ -354,6 +341,21 @@ components:
       schema:
         type: string
         format: date-time
+    Limit:
+      name: limit
+      in: query
+      description: The maximum number of elements in the response array
+      required: false
+      schema:
+        type: integer
+        minimum: 1
+    Cursor:
+      name: cursor
+      in: query
+      description: A server-generated identifier retrieved from pagingMetadata that specifies from which position the result listing should continue
+      required: false
+      schema:
+        type: string
   schemas:
     Message:
       properties:
@@ -891,6 +893,38 @@ components:
               type: array
               items:
                 $ref: '#/components/schemas/ConceptDescription'
+    RecentChange:
+      properties:
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+      required:
+        - createdAt
+        - updatedAt
+    ConceptDescriptionRecentChange:
+      allOf:
+        - $ref: '#/components/schemas/RecentChange'
+        - type: object
+          properties:
+            id:
+              type: string
+              minLength: 1
+              maxLength: 2048
+              pattern: ^([\x09\x0a\x0d\x20-\ud7ff\ue000-\ufffd]|\ud800[\udc00-\udfff]|[\ud801-\udbfe][\udc00-\udfff]|\udbff[\udc00-\udfff])*$
+          required:
+            - id
+    GetAllConceptDescriptionsRecentChangesResult:
+      allOf:
+        - $ref: '#/components/schemas/PagedResult'
+        - type: object
+          properties:
+            result:
+              type: array
+              items:
+                $ref: '#/components/schemas/ConceptDescriptionRecentChange'
     AssetKind:
       type: string
       enum:
@@ -1394,7 +1428,6 @@ components:
               - https://admin-shell.io/aas/API/3/0/AasxFileServerServiceSpecification/SSP-001
               - https://admin-shell.io/aas/API/3/1/AasxFileServerServiceSpecification/SSP-001
               - https://admin-shell.io/aas/API/3/2/AasxFileServerServiceSpecification/SSP-001
-              - https://admin-shell.io/aas/API/3/1/AasxFileServerServiceSpecification/SSP-002
               - https://admin-shell.io/aas/API/3/2/AasxFileServerServiceSpecification/SSP-002
               - https://admin-shell.io/aas/API/3/0/AssetAdministrationShellRegistryServiceSpecification/SSP-001
               - https://admin-shell.io/aas/API/3/1/AssetAdministrationShellRegistryServiceSpecification/SSP-001
@@ -1421,6 +1454,7 @@ components:
               - https://admin-shell.io/aas/API/3/0/DiscoveryServiceSpecification/SSP-001
               - https://admin-shell.io/aas/API/3/1/DiscoveryServiceSpecification/SSP-001
               - https://admin-shell.io/aas/API/3/2/DiscoveryServiceSpecification/SSP-001
+              - https://admin-shell.io/aas/API/3/1/DiscoveryServiceSpecification/SSP-002
               - https://admin-shell.io/aas/API/3/2/DiscoveryServiceSpecification/SSP-002
               - https://admin-shell.io/aas/API/3/0/AssetAdministrationShellRepositoryServiceSpecification/SSP-001
               - https://admin-shell.io/aas/API/3/1/AssetAdministrationShellRepositoryServiceSpecification/SSP-001
@@ -1430,6 +1464,9 @@ components:
               - https://admin-shell.io/aas/API/3/2/AssetAdministrationShellRepositoryServiceSpecification/SSP-002
               - https://admin-shell.io/aas/API/3/1/AssetAdministrationShellRepositoryServiceSpecification/SSP-003
               - https://admin-shell.io/aas/API/3/2/AssetAdministrationShellRepositoryServiceSpecification/SSP-003
+              - https://admin-shell.io/aas/API/3/2/AssetAdministrationShellRepositoryServiceSpecification/SSP-004
+              - https://admin-shell.io/aas/API/3/2/AssetAdministrationShellRepositoryServiceSpecification/SSP-005
+              - https://admin-shell.io/aas/API/3/2/AssetAdministrationShellRepositoryServiceSpecification/SSP-006
               - https://admin-shell.io/aas/API/3/0/SubmodelRepositoryServiceSpecification/SSP-001
               - https://admin-shell.io/aas/API/3/1/SubmodelRepositoryServiceSpecification/SSP-001
               - https://admin-shell.io/aas/API/3/2/SubmodelRepositoryServiceSpecification/SSP-001
@@ -1444,11 +1481,14 @@ components:
               - https://admin-shell.io/aas/API/3/2/SubmodelRepositoryServiceSpecification/SSP-004
               - https://admin-shell.io/aas/API/3/1/SubmodelRepositoryServiceSpecification/SSP-005
               - https://admin-shell.io/aas/API/3/2/SubmodelRepositoryServiceSpecification/SSP-005
+              - https://admin-shell.io/aas/API/3/2/SubmodelRepositoryServiceSpecification/SSP-006
+              - https://admin-shell.io/aas/API/3/2/SubmodelRepositoryServiceSpecification/SSP-007
               - https://admin-shell.io/aas/API/3/0/ConceptDescriptionRepositoryServiceSpecification/SSP-001
               - https://admin-shell.io/aas/API/3/1/ConceptDescriptionRepositoryServiceSpecification/SSP-001
               - https://admin-shell.io/aas/API/3/2/ConceptDescriptionRepositoryServiceSpecification/SSP-001
               - https://admin-shell.io/aas/API/3/1/ConceptDescriptionRepositoryServiceSpecification/SSP-002
               - https://admin-shell.io/aas/API/3/2/ConceptDescriptionRepositoryServiceSpecification/SSP-002
+              - https://admin-shell.io/aas/API/3/2/ConceptDescriptionRepositoryServiceSpecification/SSP-003
       type: object
   responses:
     default:
