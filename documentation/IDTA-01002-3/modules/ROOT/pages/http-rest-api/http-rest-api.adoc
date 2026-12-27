@@ -396,26 +396,25 @@ They therefore apply to the resulting resource and not to the request body.
 
 For requests with the path suffix "/$value", the request body is the ValueOnly-serialization of the resource and not a JSON Merge Patch.
 The ValueOnly-serialization contains neither the type of a SubmodelElement nor the value type of a Property.
-Therefore, the request changes the values of existing SubmodelElements and, except for the entries of a SubmodelElementList, cannot create or delete SubmodelElements:
+Therefore, the request changes the values of existing SubmodelElements and cannot create SubmodelElements:
 
-* Values and SubmodelElements that are not contained in the request body remain unchanged.
+* Values and SubmodelElements that are not contained in the request body remain unchanged. For the entries of a SubmodelElementList, see below.
 Several SubmodelElements can be updated with one request.
-* If the request body contains a SubmodelElement that does not exist and is not an entry of a SubmodelElementList, the server shall respond with ClientErrorBadRequest and shall not change the resource.
+* If the request body contains a SubmodelElement that does not exist, the server shall respond with ClientErrorBadRequest and shall not change the resource.
 * The value of a MultiLanguageProperty, a Reference, and "specificAssetIds" of an Entity are replaced completely.
 For example, languages that are not contained in the request body are removed.
 * `null` does not remove a value.
 It is only allowed where the ValueOnly-serialization allows it.
 
-A SubmodelElementList is always sent completely.
-Its entries are assigned by their position, starting with index 0:
+The entries of a SubmodelElementList are assigned by their position, starting with index 0.
+If the request body contains more entries than the existing list, the server shall respond with ClientErrorBadRequest and shall not change the resource.
+If it contains fewer entries, the contained entries are updated.
 
-* Existing entries are updated according to the rules above.
-* If the request body contains fewer entries than the existing list, the remaining entries of the existing list are deleted.
-* If the request body contains more entries than the existing list, the server shall append the additional entries if it can determine their type and structure.
-This is the case if the attributes of the SubmodelElementList are sufficient, e.g. "typeValueListElement" and "valueTypeListElement" for a list of Properties, or if the server knows the structure of the entries, e.g. from the Submodel template or from the existing entries.
-Otherwise, the server shall respond with ClientErrorBadRequest and shall not change the resource.
+====
+Note: this document does not define whether the remaining entries of the existing list are kept or deleted if the request body contains fewer entries.
+====
 
-To add or remove other SubmodelElements or to remove an attribute, PATCH without path suffix, POST, PUT, or DELETE is used.
+To add or remove SubmodelElements or to remove an attribute, PATCH without path suffix, POST, PUT, or DELETE is used.
 
 === Example
 
