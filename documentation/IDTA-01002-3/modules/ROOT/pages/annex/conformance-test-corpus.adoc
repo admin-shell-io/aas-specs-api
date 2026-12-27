@@ -139,6 +139,10 @@ Requirement: MUST | SHOULD
 | `PATCH` with `/$value` MUST keep the values of SubmodelElements that are not contained in the request body.
 | Status `204 No Content`; only the contained values are changed.
 
+| HTTP.patch.007
+| `PATCH` with `/$value` containing a value that does not match the type or the `valueType` of the existing SubmodelElement MUST be rejected.
+| Status `400 Bad Request`; resource unchanged.
+
 | HTTP.invoke.001
 | `POST /.../operations/{idShortPath}/invoke` MUST require the RIGHT `EXECUTE`.
 | Status `200` with result envelope or `403`.

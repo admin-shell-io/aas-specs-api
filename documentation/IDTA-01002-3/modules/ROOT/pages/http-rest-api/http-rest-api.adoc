@@ -401,6 +401,9 @@ Therefore, the request changes the values of existing SubmodelElements and canno
 * Values and SubmodelElements that are not contained in the request body remain unchanged. For the entries of a SubmodelElementList, see below.
 Several SubmodelElements can be updated with one request.
 * If the request body contains a SubmodelElement that does not exist, the server shall respond with ClientErrorBadRequest and shall not change the resource.
+* The server shall interpret a value according to the type of the existing SubmodelElement and, for a Property or Range, according to its existing "valueType".
+The type and the "valueType" are not changed.
+If the value does not match, e.g. the number `42` for a Property with the "valueType" `xs:dateTime`, the server shall respond with ClientErrorBadRequest and shall not change the resource.
 * The value of a MultiLanguageProperty, a Reference, and "specificAssetIds" of an Entity are replaced completely.
 For example, languages that are not contained in the request body are removed.
 * `null` does not remove a value.
