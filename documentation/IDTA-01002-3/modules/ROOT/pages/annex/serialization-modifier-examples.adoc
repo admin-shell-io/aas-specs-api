@@ -21,8 +21,9 @@ With the regular and the metadata serialization, the input content is a JSON Mer
 
 With the ValueOnly-serialization, the SubmodelElements in the input content must already exist on the server and only their values are changed.
 If one of them does not exist, no changes will be made on the server.
-A SubmodelElementList with five elements cannot be patched with more than five elements.
-It can be patched with fewer than five elements; the remaining elements are not changed.
+An exception are the entries of a SubmodelElementList, which is always sent completely.
+If a SubmodelElementList with five elements is patched with three elements, the last two elements are deleted.
+If it is patched with seven elements, two elements are appended if the server can determine their type and structure; otherwise, no changes will be made on the server.
 
 See xref:http-rest-api/http-rest-api.adoc#patch-semantics[Partial Updates with PATCH] for the complete rules.
 

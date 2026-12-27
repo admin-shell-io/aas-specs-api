@@ -132,12 +132,20 @@ Requirement: MUST | SHOULD
 | Status `204 No Content`; elements not contained in the request body no longer exist.
 
 | HTTP.patch.005
-| `PATCH` with `/$value` containing a SubmodelElement that does not exist, or more entries than the existing SubmodelElementList, MUST be rejected.
+| `PATCH` with `/$value` containing a SubmodelElement that does not exist and is not an entry of a SubmodelElementList MUST be rejected.
 | Status `400 Bad Request`; resource unchanged.
 
 | HTTP.patch.006
 | `PATCH` with `/$value` MUST keep the values of SubmodelElements that are not contained in the request body.
 | Status `204 No Content`; only the contained values are changed.
+
+| HTTP.patch.007
+| `PATCH` with `/$value` and fewer entries than the existing SubmodelElementList MUST delete the remaining entries.
+| Status `204 No Content`; the list has the length of the list in the request body.
+
+| HTTP.patch.008
+| `PATCH` with `/$value` and more entries than an existing SubmodelElementList of Properties MUST append the additional entries.
+| Status `204 No Content`; the additional entries have the type and value type defined by the list.
 
 | HTTP.invoke.001
 | `POST /.../operations/{idShortPath}/invoke` MUST require the RIGHT `EXECUTE`.

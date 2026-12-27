@@ -359,6 +359,7 @@ PATCH changes parts of an existing Submodel or SubmodelElement.
 It does not create the resource it is applied to: if the resource does not exist, the server shall respond with ClientErrorResourceNotFound.
 A PATCH request is performed completely or not at all.
 Query parameters for SerializationModifiers, e.g. "level", are not used with PATCH.
+A server shall ignore them.
 
 === Normal and Metadata
 
@@ -379,6 +380,7 @@ Attributes that are mandatory in the metamodel, e.g. "modelType", may be omitted
 The resource resulting from the merge shall be a valid Submodel or SubmodelElement.
 Otherwise, e.g. if a mandatory attribute is removed, the server shall respond with ClientErrorBadRequest and shall not change the resource.
 The same applies if the request changes "modelType" or the "id" of a Submodel.
+If the request changes the "idShort" of a SubmodelElement, the idShortPath of the element and of its child elements changes accordingly.
 
 For "/$metadata", the request body shall not contain attributes that are not part of the metadata serialization, e.g. "submodelElements" of a Submodel or "value" of a Property.
 A server shall respond with ClientErrorBadRequest in this case.
@@ -394,19 +396,26 @@ They therefore apply to the resulting resource and not to the request body.
 
 For requests with the path suffix "/$value", the request body is the ValueOnly-serialization of the resource and not a JSON Merge Patch.
 The ValueOnly-serialization contains neither the type of a SubmodelElement nor the value type of a Property.
-Therefore, the request can only change the values of existing SubmodelElements:
+Therefore, the request changes the values of existing SubmodelElements and, except for the entries of a SubmodelElementList, cannot create or delete SubmodelElements:
 
 * Values and SubmodelElements that are not contained in the request body remain unchanged.
 Several SubmodelElements can be updated with one request.
-* SubmodelElements cannot be created or deleted.
-If the request body contains a SubmodelElement that does not exist, the server shall respond with ClientErrorBadRequest and shall not change the resource.
-* The entries of a SubmodelElementList are assigned by their position, starting with index 0.
-If the request body contains more entries than the existing list, the server shall respond with ClientErrorBadRequest and shall not change the resource.
-If it contains fewer entries, the remaining entries of the existing list remain unchanged.
+* If the request body contains a SubmodelElement that does not exist and is not an entry of a SubmodelElementList, the server shall respond with ClientErrorBadRequest and shall not change the resource.
+* The value of a MultiLanguageProperty, a Reference, and "specificAssetIds" of an Entity are replaced completely.
+For example, languages that are not contained in the request body are removed.
 * `null` does not remove a value.
 It is only allowed where the ValueOnly-serialization allows it.
 
-To add or remove SubmodelElements or to remove an attribute, PATCH without path suffix, POST, PUT, or DELETE is used.
+A SubmodelElementList is always sent completely.
+Its entries are assigned by their position, starting with index 0:
+
+* Existing entries are updated according to the rules above.
+* If the request body contains fewer entries than the existing list, the remaining entries of the existing list are deleted.
+* If the request body contains more entries than the existing list, the server shall append the additional entries if it can determine their type and structure.
+This is the case if the attributes of the SubmodelElementList are sufficient, e.g. "typeValueListElement" and "valueTypeListElement" for a list of Properties, or if the server knows the structure of the entries, e.g. from the Submodel template or from the existing entries.
+Otherwise, the server shall respond with ClientErrorBadRequest and shall not change the resource.
+
+To add or remove other SubmodelElements or to remove an attribute, PATCH without path suffix, POST, PUT, or DELETE is used.
 
 === Example
 
