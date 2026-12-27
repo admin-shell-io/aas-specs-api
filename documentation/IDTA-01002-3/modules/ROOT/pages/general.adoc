@@ -110,7 +110,8 @@ For example, trying to post the same AAS object twice will not create two AAS re
 * POSTBULK: bulk creation.
 * PATCH: updates an existing resource.
 The content to be replaced will be defined by the given SerializationModifiers, e.g. content=value provides the ValueOnly-serialization to update all values in the existing resource.
-The structure of the existing resource on the server and of the content given by the PATCH must be the same.
+Attributes that are not contained in the content given by the PATCH remain unchanged.
+For the HTTP/REST API, see xref:http-rest-api/http-rest-api.adoc#patch-semantics[Partial Updates with PATCH].
 
 ====
 Note 1: values remain unchanged with content=metadata.

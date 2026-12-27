@@ -110,6 +110,9 @@ See <<pagination>> for further explanations.
 * In general, only GET, POST, PUT, PATCH and DELETE are used.
 POST is used to create new objects and to invoke operations.
 
+* PATCH uses JSON Merge Patch as defined in RFC 7396, except for the path suffix "/$value".
+See <<patch-semantics>> for further explanations.
+
 [[superpaths]]
 * Some interfaces may be combined in a so-called "superpaths", e.g. the Asset Administration Shell Repository Interface may be combined with the AAS Interface and the Submodel Interface.
 This results in a complete path like "/shells/\{aas-identifier}/submodels/\{submodel-identifier}/*".
@@ -349,6 +352,80 @@ Only Content="Reference" and Content="Path" are not possible for PUT.
 Note: Although metadata and value-only representations of Asset Administration Shells are possible, they are not supported up to now.
 ====
 
+[#patch-semantics]
+== Partial Updates with PATCH
+
+PATCH changes parts of an existing Submodel or SubmodelElement.
+It does not create the resource it is applied to: if the resource does not exist, the server shall respond with ClientErrorResourceNotFound.
+A PATCH request is performed completely or not at all.
+Query parameters for SerializationModifiers, e.g. "level", are not used with PATCH.
+
+=== Normal and Metadata
+
+For requests without path suffix and with the path suffix "/$metadata", the request body is a JSON Merge Patch as defined in RFC 7396 xref:bibliography.adoc#bib16[[16\]].
+It is applied to the JSON serialization of the resource or, for "/$metadata", to its metadata serialization:
+
+* An attribute that is not contained in the request body remains unchanged.
+* An attribute with the value `null` is removed.
+* A JSON object is merged with the existing object according to the same rules, e.g. `{"administration": {"revision": "2"}}` changes the revision and keeps the version.
+* An array replaces the existing array completely.
+This also applies to the child elements of a resource, e.g. "submodelElements" of a Submodel or "value" of a SubmodelElementCollection or SubmodelElementList: existing child elements that are not contained in the array are deleted.
+To change a single child element, the PATCH request is sent to the path of this element.
+* Any other value replaces the existing value.
+
+The request body only needs to contain the attributes to be changed.
+Attributes that are mandatory in the metamodel, e.g. "modelType", may be omitted.
+
+The resource resulting from the merge shall be a valid Submodel or SubmodelElement.
+Otherwise, e.g. if a mandatory attribute is removed, the server shall respond with ClientErrorBadRequest and shall not change the resource.
+The same applies if the request changes "modelType" or the "id" of a Submodel.
+
+For "/$metadata", the request body shall not contain attributes that are not part of the metadata serialization, e.g. "submodelElements" of a Submodel or "value" of a Property.
+A server shall respond with ClientErrorBadRequest in this case.
+Values and child elements remain unchanged.
+
+Clients should use the media type `application/merge-patch+json`.
+Servers shall accept `application/merge-patch+json` and `application/json` and shall process both in the same way.
+
+The JSON schemas of the metamodel do not allow `null` and require the mandatory attributes.
+They therefore apply to the resulting resource and not to the request body.
+
+=== ValueOnly
+
+For requests with the path suffix "/$value", the request body is the ValueOnly-serialization of the resource and not a JSON Merge Patch.
+The ValueOnly-serialization contains neither the type of a SubmodelElement nor the value type of a Property.
+Therefore, the request can only change the values of existing SubmodelElements:
+
+* Values and SubmodelElements that are not contained in the request body remain unchanged.
+Several SubmodelElements can be updated with one request.
+* SubmodelElements cannot be created or deleted.
+If the request body contains a SubmodelElement that does not exist, the server shall respond with ClientErrorBadRequest and shall not change the resource.
+* The entries of a SubmodelElementList are assigned by their position, starting with index 0.
+If the request body contains more entries than the existing list, the server shall respond with ClientErrorBadRequest and shall not change the resource.
+If it contains fewer entries, the remaining entries of the existing list remain unchanged.
+* `null` does not remove a value.
+It is only allowed where the ValueOnly-serialization allows it.
+
+To add or remove SubmodelElements or to remove an attribute, PATCH without path suffix, POST, PUT, or DELETE is used.
+
+=== Example
+
+The following request changes the value of a Property, removes its category, and keeps all other attributes, e.g. "semanticId" and "valueType".
+The Submodel identifier is abbreviated.
+
+[source,http]
+----
+PATCH /submodels/aHR0cHM6Ly9leGFtcGxlLmNvbS9zbTE/submodel-elements/RotationSpeed.MaxRotationSpeed HTTP/1.1
+Content-Type: application/merge-patch+json
+
+{
+  "value": "6000",
+  "category": null
+}
+
+HTTP/1.1 204 No Content
+----
+
 == Mapping of Operations
 
 The following <<table-mapping-operations>> shows the mapping of the generic operations to the HTTP/REST API.
@@ -390,7 +467,7 @@ path-suffix= $metadata/$value/$reference/$path or no suffix for normal
 ?extent=WithoutBLOBValue/WithBLOBValue
 
 |PutSubmodel |PUT |/submodel |
-|PatchSubmodel |PATCH |/submodel |path-suffix=$metadata/$value or no path for normal
+|PatchSubmodel |PATCH |/submodel |path-suffix=$metadata/$value or no path for normal; see <<patch-semantics>>
 |GetAllSubmodelElements |GET |/submodel/submodel-elements a|
 ?level=deep/core
 
@@ -447,6 +524,7 @@ path-suffix=$metadata/$value or no suffix for normal
 
 URL-encoded IdShortPath
 
+see <<patch-semantics>>
 
 ====
 Note: values remain unchanged with content=metadata
@@ -455,7 +533,7 @@ Note: values remain unchanged with content=metadata
 
 |PatchSubmodelElementValueByPath |PATCH |/submodel/submodel-elements/\{idShortPath}/$value a|
 // Previously pointing to Clause 11.4.2
-use separated idShortPath of this element; see xref:bibliography.adoc#bib1[[1]] for values
+use separated idShortPath of this element; see xref:bibliography.adoc#bib1[[1]] for values and <<patch-semantics>>
 
 path-suffix=$value
 
@@ -558,7 +636,7 @@ date=\{dateTime\} is the date and time for which the version of the Submodel sha
 
 |PostSubmodel |POST |/submodels |
 |PutSubmodelById |PUT |/submodels/\{submodelIdentifier} |base64url-encoded identifier
-|PatchSubmodelById |PATCH |/submodels/\{submodelIdentifier} |path-suffix=$metadata/$value or no suffix for normal
+|PatchSubmodelById |PATCH |/submodels/\{submodelIdentifier} |path-suffix=$metadata/$value or no suffix for normal; see <<patch-semantics>>
 |DeleteSubmodelById |DELETE |/submodels/\{submodelIdentifier} |base64url-encoded identifier
 s|SubmodelInterface s|* s|/submodels/\{submodelIdentifier}/* s|superpath as defined in service specification or profile
 |QuerySubmodels |POST |/query/submodels a| Input query in the request body

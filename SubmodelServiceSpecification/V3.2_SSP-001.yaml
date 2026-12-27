@@ -91,24 +91,15 @@ paths:
       operationId: PatchSubmodel
       x-semanticIds:
         - https://admin-shell.io/aas/API/PatchSubmodel/3/2
-      parameters:
-        #- $ref: '../Part2-API-Schemas/openapi.yaml#/components/parameters/Level'
-        - name: level
-          in: query
-          description: Determines the structural depth of the respective resource content
-          required: false
-          schema:
-            type: string
-            default: core
-            enum:
-              #- deep 
-              - core # only 'core' is allowed for PATCH
       requestBody:
-        description: Submodel object
+        description: JSON Merge Patch (RFC 7396) for the Submodel
         content:
+          application/merge-patch+json:
+            schema:
+              $ref: '../Part2-API-Schemas/openapi.yaml#/components/schemas/JsonMergePatch'
           application/json:
             schema:
-              $ref: '../Part1-MetaModel-Schemas/openapi.yaml#/components/schemas/Submodel'
+              $ref: '../Part2-API-Schemas/openapi.yaml#/components/schemas/JsonMergePatch'
         required: true
       responses:
         '204':
@@ -156,11 +147,14 @@ paths:
       x-semanticIds:
         - https://admin-shell.io/aas/API/PatchSubmodel/3/2
       requestBody:
-        description: The metadata attributes of the Submodel object
+        description: JSON Merge Patch (RFC 7396) for the metadata attributes of the Submodel
         content:
+          application/merge-patch+json:
+            schema:
+              $ref: '../Part2-API-Schemas/openapi.yaml#/components/schemas/JsonMergePatch'
           application/json:
             schema:
-              $ref: '../Part2-API-Schemas/openapi.yaml#/components/schemas/SubmodelMetadata'
+              $ref: '../Part2-API-Schemas/openapi.yaml#/components/schemas/JsonMergePatch'
         required: true
       responses:
         '204':
@@ -210,17 +204,6 @@ paths:
       operationId: PatchSubmodel-ValueOnly
       x-semanticIds:
         - https://admin-shell.io/aas/API/PatchSubmodel/3/2
-      parameters:
-        - name: level
-          in: query
-          description: Determines the structural depth of the respective resource content
-          required: false
-          schema:
-            type: string
-            default: core
-            enum:
-              #- deep 
-              - core # only 'core' is allowed for PATCH
       requestBody:
         description: Submodel object in its ValueOnly representation
         content:
@@ -632,23 +615,15 @@ paths:
       operationId: PatchSubmodelElementByPath
       x-semanticIds:
         - https://admin-shell.io/aas/API/PatchSubmodelById/3/2
-      parameters:
-        - name: level
-          in: query
-          description: Determines the structural depth of the respective resource content
-          required: false
-          schema:
-            type: string
-            default: core
-            enum:
-              #- deep 
-              - core # only 'core' is allowed for PATCH
       requestBody:
-        description: SubmodelElement object
+        description: JSON Merge Patch (RFC 7396) for the SubmodelElement
         content:
+          application/merge-patch+json:
+            schema:
+              $ref: '../Part2-API-Schemas/openapi.yaml#/components/schemas/JsonMergePatch'
           application/json:
             schema:
-              $ref: '../Part1-MetaModel-Schemas/openapi.yaml#/components/schemas/SubmodelElement'
+              $ref: '../Part2-API-Schemas/openapi.yaml#/components/schemas/JsonMergePatch'
         required: true
       responses:
         '204':
@@ -725,11 +700,14 @@ paths:
       x-semanticIds:
         - https://admin-shell.io/aas/API/PatchSubmodelElementByPath/3/2
       requestBody:
-        description: Metadata attributes of the SubmodelElement
+        description: JSON Merge Patch (RFC 7396) for the metadata attributes of the SubmodelElement
         content:
+          application/merge-patch+json:
+            schema:
+              $ref: '../Part2-API-Schemas/openapi.yaml#/components/schemas/JsonMergePatch'
           application/json:
             schema:
-              $ref: '../Part2-API-Schemas/openapi.yaml#/components/schemas/SubmodelElementMetadata'
+              $ref: '../Part2-API-Schemas/openapi.yaml#/components/schemas/JsonMergePatch'
         required: true
       responses:
         '204':
@@ -786,17 +764,6 @@ paths:
       operationId: PatchSubmodelElementByPath-ValueOnly
       x-semanticIds:
         - https://admin-shell.io/aas/API/PatchSubmodelElementByPath/3/2
-      parameters:
-        - name: level
-          in: query
-          description: Determines the structural depth of the respective resource content
-          required: false
-          schema:
-            type: string
-            default: core
-            enum:
-              #- deep 
-              - core # only 'core' is allowed for PATCH
       requestBody:
         description: The SubmodelElement in its ValueOnly representation
         content:

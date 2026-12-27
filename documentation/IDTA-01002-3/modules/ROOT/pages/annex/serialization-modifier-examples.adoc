@@ -15,13 +15,16 @@ POST and PUT use the regular serialization.
 The client creates the input content as needed, so that no further SerializationModifiers need to be used.
 
 PATCH operations may use the regular serialization, the metadata serialization, or the ValueOnly- serialization.
-The SerializationModifier Core is not used.
-The resources in the input content must already exist on the server and are replaced one by one accordingly.
-If one of the resources in the input content does not exist, no changes will be made on the server.
-“Resource exists” means, that the type of a SubmodelElement is the same in the input content and on the server.
-For example, a property may only be replaced by a property; elements of a SubmodelElementCollection or SubmodelElementList can only be replaced if they already exist on the server.
-A SubmodelElementList with five elements cannot be patched with a SubmodelElementList with more than five elements.
-A SubmodelElementList with five elements can be patched with a SubmodelElementList with less than five elements since all required elements starting from index 0 already exist.
+The SerializationModifiers Level and Extent are not used.
+
+With the regular and the metadata serialization, the input content is a JSON Merge Patch: it contains the attributes to be changed, `null` removes an attribute, and an array, e.g. the child elements, replaces the existing array.
+
+With the ValueOnly-serialization, the SubmodelElements in the input content must already exist on the server and only their values are changed.
+If one of them does not exist, no changes will be made on the server.
+A SubmodelElementList with five elements cannot be patched with more than five elements.
+It can be patched with fewer than five elements; the remaining elements are not changed.
+
+See xref:http-rest-api/http-rest-api.adoc#patch-semantics[Partial Updates with PATCH] for the complete rules.
 
 ====
 Note: values remain unchanged with Content=Metadata.
@@ -350,9 +353,12 @@ If applied to the Property inside the SubmodelElementCollection:
 
 === Examples for PATCH Operations 
 
+The examples for Normal and Metadata contain complete resources.
+Attributes that shall not be changed may be omitted.
+
 [%autowidth,width="100%",cols="h,d"]
 |===
-| |*Deep (default)*
+| |*Input Content*
 |*Normal (default)* a|
 If applied to the Submodel:
 
@@ -446,6 +452,16 @@ If applied to the Property, i.e. idShortPath RotationSpeed.MaxRotationSpeed:
   },
   "valueType": "xs:int",
   "value": "5000"
+}
+----
+
+If applied to the Property, i.e. idShortPath RotationSpeed.MaxRotationSpeed, to change the value, remove the category, and keep all other attributes:
+
+[source,json,linenums]
+----
+{
+  "value": "6000",
+  "category": null
 }
 ----
 

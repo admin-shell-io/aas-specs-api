@@ -9,6 +9,19 @@
 Note: Changes in Metamodel (IDTA-01001) will not be listed here, although they have an impact on the payload of many operations.
 ====
 
+== Changes w.r.t. V3.2 to V3.3
+
+Major Changes:
+
+* * Defined PATCH without path suffix and with "/$metadata" as JSON Merge Patch according to RFC 7396, see xref:http-rest-api/http-rest-api.adoc#patch-semantics[Partial Updates with PATCH]. Only the attributes to be changed need to be sent, `null` removes an attribute, and an array replaces the existing array. Child elements that are not contained in a sent array are deleted; the previous description could be read in a way that they are kept. (https://github.com/admin-shell-io/aas-specs-api/issues/161[#161], https://github.com/admin-shell-io/aas-specs-api/issues/237[#237])
+* Defined PATCH with "/$value": only values of existing SubmodelElements can be changed, everything that is not contained in the request body remains unchanged, and a SubmodelElementList cannot be extended. (https://github.com/admin-shell-io/aas-specs-api/issues/160[#160], https://github.com/admin-shell-io/aas-specs-api/issues/236[#236], https://github.com/admin-shell-io/aas-specs-api/issues/237[#237])
+
+Minor Changes:
+
+* * Removed the query parameter `level` from all PATCH operations of the service specifications and profiles and of the Entire-API-Collection. (https://github.com/admin-shell-io/aas-specs-api/issues/161[#161])
+* Added the schema `JsonMergePatch` to the Part 2 API schemas and the media type `application/merge-patch+json` to the PATCH operations without path suffix and with "/$metadata". `application/json` remains supported. (https://github.com/admin-shell-io/aas-specs-api/issues/161[#161], https://github.com/admin-shell-io/aas-specs-api/issues/237[#237])
+* Added conformance test cases for PATCH to the xref:annex/conformance-test-corpus.adoc#ctc-http-api[Conformance Test Corpus]. (https://github.com/admin-shell-io/aas-specs-api/issues/237[#237])
+
 == Changes w.r.t. V3.2 to V3.2.1
 
 Bugfixes:

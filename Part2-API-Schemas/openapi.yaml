@@ -863,6 +863,12 @@ components:
         - required:
             - $match
       additionalProperties: false
+    JsonMergePatch:
+      description: >-
+        JSON Merge Patch according to RFC 7396. The members are the attributes of the patched object in their JSON serialization.
+        A missing attribute remains unchanged, null removes an attribute, and an array replaces the existing array.
+      type: object
+      additionalProperties: true
     Message:
       properties: 
         code: 
