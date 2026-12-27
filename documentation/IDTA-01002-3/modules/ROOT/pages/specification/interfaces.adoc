@@ -374,7 +374,7 @@ e|payload |Replaced submodel |no | link:https://industrialdigitaltwin.io/aas-spe
 [width=100%,cols="25%,35%,10%,20%,10%"]
 |===
 h|Operation Name 4+e|[[PatchSubmodel]]PatchSubmodel
-h|Explanation 4+a|Updates the Submodel
+h|Explanation 4+a|Updates the Submodel. Attributes that are not contained in the input remain unchanged.
 h|semanticId 4+|`\https://admin-shell.io/aas/API/PatchSubmodel/3/2`
 
 h|Name h|Description h|Mand. h|Type h|Card.
@@ -389,7 +389,7 @@ Note: values remain unchanged with content=metadata.
 
 
 |no |xref:specification/interfaces-operation-parameters.adoc#SerializationModifier[SerializationModifier]  |1
-|submodel |Submodel object |yes | link:https://industrialdigitaltwin.io/aas-specifications/IDTA-01001/v3.2/spec-metamodel/core.html#Submodel[Submodel] |1
+|submodel |Submodel object containing the attributes to be changed |yes | link:https://industrialdigitaltwin.io/aas-specifications/IDTA-01001/v3.2/spec-metamodel/core.html#Submodel[Submodel] |1
 5+h|Output Parameter
 |statusCode |Status code |yes |xref:specification/interfaces-payload.adoc#StatusCode[StatusCode] |1
 |payload |Updated submodel |no | link:https://industrialdigitaltwin.io/aas-specifications/IDTA-01001/v3.2/spec-metamodel/core.html#Submodel[Submodel] |1
@@ -480,7 +480,7 @@ e|payload |New state of the submodel element | no |link:https://industrialdigita
 [width=100%,cols="25%,35%,10%,20%,10%"]
 |===
 h|Operation Name 4+e|[[PatchSubmodelElementByPath]]PatchSubmodelElementByPath
-h|Explanation 4+a|Updates an existing submodel element at a specified path within the submodel element hierarchy
+h|Explanation 4+a|Updates an existing submodel element at a specified path within the submodel element hierarchy. Attributes that are not contained in the input remain unchanged.
 h|semanticId 4+|`\https://admin-shell.io/aas/API/PatchSubmodelElementByPath/3/2`
 
 h|Name h|Description h|Mand. h|Type h|Card.
@@ -497,7 +497,7 @@ Note: values remain unchanged with content=metadata.
 |no |xref:specification/interfaces-operation-parameters.adoc#SerializationModifier[SerializationModifier] |1
 
 e|path |{path} |yes |link:https://industrialdigitaltwin.io/aas-specifications/IDTA-01001/v3.2/spec-metamodel/referencing.html#Key[Key] |1..*
-e|submodelElement |Submodel element object |yes |link:https://industrialdigitaltwin.io/aas-specifications/IDTA-01001/v3.2/spec-metamodel/core.html#SubmodelElement[SubmodelElement] |1
+e|submodelElement |Submodel element object containing the attributes to be changed |yes |link:https://industrialdigitaltwin.io/aas-specifications/IDTA-01001/v3.2/spec-metamodel/core.html#SubmodelElement[SubmodelElement] |1
 
 5+h|Output Parameter
 e|statusCode |Status code |yes |xref:specification/interfaces-payload.adoc#StatusCode[StatusCode] |1
@@ -529,7 +529,7 @@ e|payload |Requested submodel element value |yes |link:https://industrialdigital
 [width=100%,cols="25%,35%,10%,20%,10%"]
 |===
 h|Operation Name 4+e|[[PatchSubmodelElementValueByPath]]PatchSubmodelElementValueByPath
-h|Explanation 4+a|Sets the value of the submodel element at a specified path according to the ValueOnly-serialization as defined in xref:bibliography.adoc#bib1[[1]]
+h|Explanation 4+a|Sets the value of the submodel element at a specified path according to the ValueOnly-serialization as defined in xref:bibliography.adoc#bib1[[1]]. For the HTTP/REST API, see xref:http-rest-api/http-rest-api.adoc#patch-semantics[Partial Updates with PATCH].
 // Previously pointing to Clause 11.4.1
 h|semanticId 4+|`\https://admin-shell.io/aas/API/PatchSubmodelElementValueByPath/3/2`
 
@@ -1757,7 +1757,7 @@ e|payload |New state of the Submodel | no | link:https://industrialdigitaltwin.i
 [width=100%,cols="25%,35%,10%,20%,10%"]
 |===
 h|Operation Name 4+e|[[PatchSubmodelById]]PatchSubmodelById
-h|Explanation 4+a|Updates an existing Submodel
+h|Explanation 4+a|Updates an existing Submodel. Attributes that are not contained in the input remain unchanged.
 h|semanticId 4+|`\https://admin-shell.io/aas/API/PatchSubmodelById/3/2`
 
 h|Name h|Description h|Mand. h|Type h|Card.
@@ -1772,7 +1772,7 @@ Note: values remain unchanged with content=metadata.
 
 
 |yes |xref:specification/interfaces-operation-parameters.adoc#SerializationModifier[SerializationModifier] |1
-e|submodel |Submodel object |yes | link:https://industrialdigitaltwin.io/aas-specifications/IDTA-01001/v3.2/spec-metamodel/core.html#Submodel[Submodel] |1
+e|submodel |Submodel object containing the attributes to be changed |yes | link:https://industrialdigitaltwin.io/aas-specifications/IDTA-01001/v3.2/spec-metamodel/core.html#Submodel[Submodel] |1
 5+h|Output Parameter
 e|statusCode |Status code |yes |xref:specification/interfaces-payload.adoc#StatusCode[StatusCode] |1
 e|payload |Updated submodel |no | link:https://industrialdigitaltwin.io/aas-specifications/IDTA-01001/v3.2/spec-metamodel/core.html#Submodel[Submodel] |1

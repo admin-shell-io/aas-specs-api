@@ -115,6 +115,34 @@ Requirement: MUST | SHOULD
 | `PUT` on an existing client-addressable resource MUST require the RIGHT `UPDATE`.
 | Status `200 OK` if rule allows, else `403`.
 
+| HTTP.patch.001
+| `PATCH` without path suffix or with `/$metadata` MUST keep attributes that are not contained in the request body.
+| Status `204 No Content`; only the contained attributes are changed.
+
+| HTTP.patch.002
+| `PATCH` without path suffix or with `/$metadata` MUST remove an optional attribute with the value `null`.
+| Status `204 No Content`; attribute no longer contained in the resource.
+
+| HTTP.patch.003
+| `PATCH` without path suffix or with `/$metadata` that removes a mandatory attribute MUST be rejected.
+| Status `400 Bad Request`; resource unchanged.
+
+| HTTP.patch.004
+| `PATCH` without path suffix containing an array, e.g. `submodelElements`, MUST replace the existing array.
+| Status `204 No Content`; elements not contained in the request body no longer exist.
+
+| HTTP.patch.005
+| `PATCH` with `/$value` containing a SubmodelElement that does not exist, or more entries than the existing SubmodelElementList, MUST be rejected.
+| Status `400 Bad Request`; resource unchanged.
+
+| HTTP.patch.006
+| `PATCH` with `/$value` MUST keep the values of SubmodelElements that are not contained in the request body.
+| Status `204 No Content`; only the contained values are changed.
+
+| HTTP.patch.007
+| `PATCH` with `/$value` containing a value that does not match the type or the `valueType` of the existing SubmodelElement MUST be rejected.
+| Status `400 Bad Request`; resource unchanged.
+
 | HTTP.invoke.001
 | `POST /.../operations/{idShortPath}/invoke` MUST require the RIGHT `EXECUTE`.
 | Status `200` with result envelope or `403`.
